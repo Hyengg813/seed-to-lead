@@ -1,0 +1,584 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);}
+
+.app{font-family:var(--font-sans);min-height:600px;display:flex;flex-direction:column;}
+
+.top-nav{display:flex;align-items:center;justify-content:space-between;padding:.75rem 1.25rem;border-bottom:.5px solid var(--color-border-tertiary);background:var(--color-background-primary);}
+.logo{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:500;color:var(--color-text-primary);}
+.logo-dot{width:24px;height:24px;border-radius:50%;background:#3B6D11;display:flex;align-items:center;justify-content:center;}
+.logo-dot i{font-size:13px;color:#fff;}
+.logo span{color:#3B6D11;}
+.tab-row{display:flex;gap:0;}
+.tab{padding:.5rem 1rem;font-size:13px;color:var(--color-text-secondary);cursor:pointer;border-bottom:2px solid transparent;transition:all .15s;background:none;border-top:none;border-left:none;border-right:none;font-family:var(--font-sans);}
+.tab:hover{color:var(--color-text-primary);}
+.tab.active{color:#3B6D11;border-bottom-color:#3B6D11;font-weight:500;}
+.nav-right{display:flex;align-items:center;gap:8px;}
+.avatar{width:30px;height:30px;border-radius:50%;background:#EAF3DE;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;color:#3B6D11;cursor:pointer;}
+
+.page{display:none;padding:1.25rem;}
+.page.active{display:block;}
+
+.search-bar{display:flex;gap:8px;margin-bottom:1.25rem;}
+.search-bar input{flex:1;padding:.5rem .875rem;border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);font-size:13px;font-family:var(--font-sans);background:var(--color-background-primary);color:var(--color-text-primary);outline:none;}
+.search-bar input:focus{border-color:#3B6D11;}
+.filter-pills{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1.25rem;}
+.pill{padding:4px 12px;border-radius:20px;border:.5px solid var(--color-border-secondary);font-size:12px;color:var(--color-text-secondary);cursor:pointer;background:var(--color-background-primary);}
+.pill:hover,.pill.active{background:#EAF3DE;color:#27500A;border-color:#97C459;}
+
+.info-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;}
+.info-card{background:var(--color-background-primary);border:.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;cursor:pointer;transition:border-color .15s;}
+.info-card:hover{border-color:#97C459;}
+.card-thumb{height:90px;display:flex;align-items:center;justify-content:center;font-size:36px;}
+.card-body{padding:.875rem;}
+.card-tag{display:inline-block;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:500;background:#EAF3DE;color:#27500A;margin-bottom:6px;}
+.card-tag.water{background:#E6F1FB;color:#0C447C;}
+.card-tag.climate{background:#FCEBEB;color:#791F1F;}
+.card-tag.tech{background:#EEEDFE;color:#26215C;}
+.card-tag.community{background:#FAEEDA;color:#633806;}
+.card-title{font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:4px;line-height:1.4;}
+.card-desc{font-size:12px;color:var(--color-text-secondary);line-height:1.5;}
+.card-meta{display:flex;justify-content:space-between;align-items:center;margin-top:.625rem;}
+.card-read{font-size:11px;color:var(--color-text-secondary);}
+.card-save{background:none;border:none;cursor:pointer;color:var(--color-text-secondary);font-size:15px;padding:2px 4px;}
+.card-save:hover{color:#3B6D11;}
+
+.detail-overlay{display:none;position:absolute;inset:0;background:var(--color-background-primary);z-index:10;overflow-y:auto;padding:1.25rem;}
+.detail-overlay.open{display:block;}
+.detail-back{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--color-text-secondary);cursor:pointer;margin-bottom:1rem;background:none;border:none;font-family:var(--font-sans);}
+.detail-back:hover{color:#3B6D11;}
+.detail-icon{font-size:48px;margin-bottom:1rem;}
+.detail-title{font-size:18px;font-weight:500;color:var(--color-text-primary);margin-bottom:.5rem;}
+.detail-body{font-size:14px;color:var(--color-text-secondary);line-height:1.75;}
+.detail-body h4{font-size:14px;font-weight:500;color:var(--color-text-primary);margin:1rem 0 .25rem;}
+.detail-body ul{padding-left:1.25rem;}
+.detail-body li{margin-bottom:.25rem;}
+
+.comm-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;}
+.comm-title{font-size:15px;font-weight:500;color:var(--color-text-primary);}
+.btn-post{padding:.5rem 1rem;border-radius:var(--border-radius-md);background:#3B6D11;color:#fff;border:none;font-size:13px;font-weight:500;cursor:pointer;font-family:var(--font-sans);display:flex;align-items:center;gap:6px;}
+.post-form{background:var(--color-background-secondary);border-radius:var(--border-radius-lg);padding:1rem;margin-bottom:1rem;border:.5px solid var(--color-border-tertiary);}
+.post-form input,.post-form textarea,.post-form select{width:100%;padding:.5rem .75rem;border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);font-size:13px;font-family:var(--font-sans);background:var(--color-background-primary);color:var(--color-text-primary);outline:none;margin-bottom:8px;}
+.post-form textarea{min-height:80px;resize:vertical;}
+.post-form input:focus,.post-form textarea:focus{border-color:#3B6D11;}
+.form-row{display:flex;gap:8px;justify-content:flex-end;}
+.btn-cancel{padding:.4rem .875rem;border-radius:var(--border-radius-md);background:none;border:.5px solid var(--color-border-secondary);font-size:13px;cursor:pointer;color:var(--color-text-secondary);font-family:var(--font-sans);}
+.btn-submit{padding:.4rem .875rem;border-radius:var(--border-radius-md);background:#3B6D11;color:#fff;border:none;font-size:13px;font-weight:500;cursor:pointer;font-family:var(--font-sans);}
+
+.post-list{display:flex;flex-direction:column;gap:10px;}
+.post-item{background:var(--color-background-primary);border:.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem 1.25rem;cursor:pointer;transition:border-color .15s;}
+.post-item:hover{border-color:#97C459;}
+.post-top{display:flex;align-items:center;gap:8px;margin-bottom:.5rem;}
+.post-avatar{width:26px;height:26px;border-radius:50%;background:#EAF3DE;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;color:#3B6D11;flex-shrink:0;}
+.post-author{font-size:12px;font-weight:500;color:var(--color-text-primary);}
+.post-time{font-size:11px;color:var(--color-text-secondary);}
+.post-cat{margin-left:auto;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:500;}
+.post-subject{font-size:14px;font-weight:500;color:var(--color-text-primary);margin-bottom:4px;}
+.post-preview{font-size:12px;color:var(--color-text-secondary);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.post-footer{display:flex;gap:12px;margin-top:.625rem;}
+.post-stat{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--color-text-secondary);}
+.post-stat i{font-size:13px;}
+
+.post-detail{display:none;}
+.post-detail.open{display:block;}
+.post-back{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--color-text-secondary);cursor:pointer;margin-bottom:1rem;background:none;border:none;font-family:var(--font-sans);}
+.post-back:hover{color:#3B6D11;}
+.pd-title{font-size:17px;font-weight:500;color:var(--color-text-primary);margin-bottom:.75rem;}
+.pd-meta{display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;padding-bottom:1rem;border-bottom:.5px solid var(--color-border-tertiary);}
+.pd-body{font-size:14px;color:var(--color-text-secondary);line-height:1.8;margin-bottom:1.5rem;}
+.comment-section{border-top:.5px solid var(--color-border-tertiary);padding-top:1rem;}
+.comment-title{font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:.75rem;}
+.comment-item{display:flex;gap:8px;margin-bottom:.875rem;}
+.comment-body{flex:1;}
+.comment-author{font-size:12px;font-weight:500;color:var(--color-text-primary);}
+.comment-time{font-size:11px;color:var(--color-text-secondary);margin-left:6px;}
+.comment-text{font-size:13px;color:var(--color-text-secondary);margin-top:3px;line-height:1.6;}
+.comment-input-row{display:flex;gap:8px;margin-top:.75rem;}
+.comment-input-row input{flex:1;padding:.4rem .75rem;border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);font-size:13px;font-family:var(--font-sans);background:var(--color-background-primary);color:var(--color-text-primary);outline:none;}
+.comment-input-row input:focus{border-color:#3B6D11;}
+.comment-input-row button{padding:.4rem .875rem;border-radius:var(--border-radius-md);background:#3B6D11;color:#fff;border:none;font-size:13px;cursor:pointer;font-family:var(--font-sans);}
+
+.like-btn{display:flex;align-items:center;gap:4px;padding:.375rem .75rem;border-radius:var(--border-radius-md);border:.5px solid var(--color-border-secondary);font-size:13px;cursor:pointer;background:var(--color-background-primary);color:var(--color-text-secondary);font-family:var(--font-sans);}
+.like-btn.liked{background:#EAF3DE;border-color:#97C459;color:#27500A;}
+
+.about-hero{background:#EAF3DE;border-radius:var(--border-radius-lg);padding:1.5rem;margin-bottom:1.25rem;}
+.about-eyebrow{font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#3B6D11;margin-bottom:.375rem;}
+.about-title{font-size:20px;font-weight:500;color:#173404;margin-bottom:.5rem;}
+.about-sub{font-size:13px;color:#27500A;line-height:1.7;}
+.about-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:1.25rem;}
+.astat{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:.875rem;text-align:center;}
+.astat-num{font-size:22px;font-weight:500;color:#3B6D11;}
+.astat-label{font-size:11px;color:var(--color-text-secondary);margin-top:2px;line-height:1.4;}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:1.25rem;}
+.about-card{background:var(--color-background-primary);border:.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem;}
+.about-card-title{font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:.375rem;display:flex;align-items:center;gap:6px;}
+.about-card-title i{font-size:16px;color:#3B6D11;}
+.about-card-body{font-size:12px;color:var(--color-text-secondary);line-height:1.6;}
+.partners-row{display:flex;gap:8px;flex-wrap:wrap;}
+.partner-badge{padding:.375rem .875rem;border-radius:var(--border-radius-md);background:var(--color-background-secondary);border:.5px solid var(--color-border-tertiary);font-size:12px;font-weight:500;color:var(--color-text-primary);}
+
+.chat-bubble{position:fixed;bottom:1rem;right:1rem;width:40px;height:40px;border-radius:50%;background:#3B6D11;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 12px rgba(59,109,17,.3);z-index:50;}
+.chat-bubble i{font-size:18px;color:#fff;}
+.chat-panel{position:fixed;bottom:3.5rem;right:1rem;width:300px;height:420px;background:var(--color-background-primary);border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);z-index:49;display:none;flex-direction:column;overflow:hidden;}
+.chat-panel.open{display:flex;}
+.chat-ph{padding:.875rem 1rem;background:#EAF3DE;border-bottom:.5px solid var(--color-border-tertiary);display:flex;align-items:center;gap:8px;}
+.chat-ph-icon{width:28px;height:28px;border-radius:50%;background:#3B6D11;display:flex;align-items:center;justify-content:center;}
+.chat-ph-icon i{font-size:14px;color:#fff;}
+.chat-ph-name{font-size:13px;font-weight:500;color:#173404;}
+.chat-ph-status{font-size:11px;color:#3B6D11;}
+.chat-ph-close{margin-left:auto;background:none;border:none;cursor:pointer;color:#3B6D11;font-size:16px;}
+.chat-msgs{flex:1;overflow-y:auto;padding:.875rem;display:flex;flex-direction:column;gap:.625rem;}
+.cmsg{max-width:82%;padding:.5rem .75rem;border-radius:10px;font-size:12px;line-height:1.55;}
+.cmsg-bot{background:var(--color-background-secondary);color:var(--color-text-primary);border-radius:3px 10px 10px 10px;align-self:flex-start;}
+.cmsg-user{background:#3B6D11;color:#fff;border-radius:10px 3px 10px 10px;align-self:flex-end;}
+.ctyping{background:var(--color-background-secondary);border-radius:3px 10px 10px 10px;align-self:flex-start;padding:.5rem .75rem;}
+.cdots{display:flex;gap:3px;}
+.cdots span{width:5px;height:5px;border-radius:50%;background:var(--color-text-secondary);animation:bounce .8s ease-in-out infinite;}
+.cdots span:nth-child(2){animation-delay:.16s;}
+.cdots span:nth-child(3){animation-delay:.32s;}
+@keyframes bounce{0%,80%,100%{transform:translateY(0);}40%{transform:translateY(-5px);}}
+.chat-quick-row{padding:.375rem .75rem;border-top:.5px solid var(--color-border-tertiary);display:flex;gap:4px;flex-wrap:wrap;}
+.cquick{padding:3px 8px;border-radius:20px;border:.5px solid var(--color-border-secondary);font-size:11px;color:var(--color-text-secondary);cursor:pointer;background:var(--color-background-primary);}
+.cquick:hover{border-color:#3B6D11;color:#3B6D11;}
+.chat-in-row{padding:.625rem .75rem;border-top:.5px solid var(--color-border-tertiary);display:flex;gap:6px;}
+.chat-in-row input{flex:1;padding:.375rem .625rem;border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);font-size:12px;font-family:var(--font-sans);background:var(--color-background-primary);color:var(--color-text-primary);outline:none;}
+.chat-in-row input:focus{border-color:#3B6D11;}
+.chat-in-row button{padding:.375rem .625rem;background:#3B6D11;color:#fff;border:none;border-radius:var(--border-radius-md);font-size:12px;cursor:pointer;}
+</style>
+
+<h2 class="sr-only">Seed to Lead — Agricultural information platform with community board and AI chatbot for Laos and Korea farmers</h2>
+
+<div class="app" id="app">
+
+<div class="top-nav">
+  <div class="logo">
+    <div class="logo-dot"><i class="ti ti-plant" aria-hidden="true"></i></div>
+    Seed <span>to</span> Lead
+  </div>
+  <div class="tab-row">
+    <button class="tab active" onclick="showPage('info',this)"><i class="ti ti-book-2" aria-hidden="true"></i> Information</button>
+    <button class="tab" onclick="showPage('community',this)"><i class="ti ti-users" aria-hidden="true"></i> Community</button>
+    <button class="tab" onclick="showPage('about',this)"><i class="ti ti-info-circle" aria-hidden="true"></i> About</button>
+  </div>
+  <div class="nav-right">
+    <div class="avatar">U</div>
+  </div>
+</div>
+
+<div style="position:relative;flex:1;overflow:hidden;">
+
+<!-- INFO PAGE -->
+<div class="page active" id="page-info">
+  <div class="search-bar">
+    <input type="text" placeholder="Search farming tips, climate info..." id="searchInput" oninput="filterCards()">
+  </div>
+  <div class="filter-pills">
+    <button class="pill active" onclick="setFilter('all',this)">All</button>
+    <button class="pill" onclick="setFilter('smartfarm',this)">Smart farming</button>
+    <button class="pill" onclick="setFilter('water',this)">Water management</button>
+    <button class="pill" onclick="setFilter('climate',this)">Climate change</button>
+    <button class="pill" onclick="setFilter('tech',this)">Technology</button>
+  </div>
+  <div class="info-grid" id="infoGrid"></div>
+
+  <div class="detail-overlay" id="detailOverlay">
+    <button class="detail-back" onclick="closeDetail()"><i class="ti ti-arrow-left" aria-hidden="true"></i> Back</button>
+    <div class="detail-icon" id="detailIcon"></div>
+    <div id="detailTag"></div>
+    <div class="detail-title" id="detailTitle"></div>
+    <div class="detail-body" id="detailBody"></div>
+  </div>
+</div>
+
+<!-- COMMUNITY PAGE -->
+<div class="page" id="page-community">
+  <div class="comm-header">
+    <div class="comm-title">Farmer community</div>
+    <button class="btn-post" onclick="togglePostForm()"><i class="ti ti-plus" aria-hidden="true"></i> New post</button>
+  </div>
+
+  <div class="post-form" id="postForm" style="display:none;">
+    <select id="postCat">
+      <option value="">Select category</option>
+      <option value="smartfarm">Smart farming</option>
+      <option value="water">Water management</option>
+      <option value="climate">Climate change</option>
+      <option value="general">General</option>
+    </select>
+    <input type="text" id="postTitle" placeholder="Post title">
+    <textarea id="postContent" placeholder="Share your experience, question, or knowledge..."></textarea>
+    <div class="form-row">
+      <button class="btn-cancel" onclick="togglePostForm()">Cancel</button>
+      <button class="btn-submit" onclick="submitPost()">Post</button>
+    </div>
+  </div>
+
+  <div class="post-list" id="postList"></div>
+
+  <div class="post-detail" id="postDetail">
+    <button class="post-back" onclick="closePostDetail()"><i class="ti ti-arrow-left" aria-hidden="true"></i> Back to community</button>
+    <div id="postDetailContent"></div>
+  </div>
+</div>
+
+<!-- ABOUT PAGE -->
+<div class="page" id="page-about">
+  <div class="about-hero">
+    <div class="about-eyebrow">GGC 2026 — Korea × Laos</div>
+    <div class="about-title">Seed to Lead</div>
+    <div class="about-sub">We plant seeds of climate awareness in today's students so they become tomorrow's leaders who support real technology transfer and international cooperation.</div>
+  </div>
+  <div class="about-stats">
+    <div class="astat"><div class="astat-num">35</div><div class="astat-label">survey respondents on Laos agriculture</div></div>
+    <div class="astat"><div class="astat-num">91%</div><div class="astat-label">agree tech fails without community understanding</div></div>
+    <div class="astat"><div class="astat-num">+71%</div><div class="astat-label">increase in cooperation awareness after game</div></div>
+    <div class="astat"><div class="astat-num">88%</div><div class="astat-label">would recommend Climate Dilemma</div></div>
+  </div>
+  <div class="about-grid">
+    <div class="about-card">
+      <div class="about-card-title"><i class="ti ti-device-gamepad-2" aria-hidden="true"></i>Climate Dilemma game</div>
+      <div class="about-card-body">A climate negotiation simulation — available as a Python digital game and physical card game. 6 nations, 5 rounds, 125+ cards reflecting real international frameworks.</div>
+    </div>
+    <div class="about-card">
+      <div class="about-card-title"><i class="ti ti-chart-bar" aria-hidden="true"></i>Research & surveys</div>
+      <div class="about-card-body">Field research and interviews with Lao students. Before/after surveys measuring awareness change. Data shows measurable impact on climate understanding.</div>
+    </div>
+    <div class="about-card">
+      <div class="about-card-title"><i class="ti ti-brand-facebook" aria-hidden="true"></i>Social media campaign</div>
+      <div class="about-card-body">Multilingual content (English + Lao) across Facebook, Instagram and TikTok sharing climate-smart agriculture information.</div>
+    </div>
+    <div class="about-card">
+      <div class="about-card-title"><i class="ti ti-seedling" aria-hidden="true"></i>Seed strategy</div>
+      <div class="about-card-body">Not changing farmers today — building the generation that will. Today's students become tomorrow's leaders who enable technology transfer.</div>
+    </div>
+  </div>
+  <div style="margin-bottom:.75rem;font-size:12px;font-weight:500;color:var(--color-text-secondary);">Partner organizations</div>
+  <div class="partners-row">
+    <div class="partner-badge">FAO Laos</div>
+    <div class="partner-badge">KOICA</div>
+    <div class="partner-badge">IFAD</div>
+    <div class="partner-badge">Ulsan National University</div>
+    <div class="partner-badge">GGC Program</div>
+  </div>
+</div>
+
+</div>
+</div>
+
+<!-- CHATBOT -->
+<button class="chat-bubble" onclick="toggleChat()" aria-label="Open AI assistant">
+  <i class="ti ti-message-circle" aria-hidden="true"></i>
+</button>
+<div class="chat-panel" id="chatPanel">
+  <div class="chat-ph">
+    <div class="chat-ph-icon"><i class="ti ti-plant" aria-hidden="true"></i></div>
+    <div>
+      <div class="chat-ph-name">Seed AI</div>
+      <div class="chat-ph-status">Ask me anything</div>
+    </div>
+    <button class="chat-ph-close" onclick="toggleChat()"><i class="ti ti-x" aria-hidden="true"></i></button>
+  </div>
+  <div class="chat-msgs" id="chatMsgs">
+    <div class="cmsg cmsg-bot">Hi! I'm Seed AI. Ask me about farming tips, climate change, or our project.</div>
+  </div>
+  <div class="chat-quick-row" id="chatQuicks">
+    <button class="cquick" onclick="cq('Smart farming tips for Laos')">Smart farming</button>
+    <button class="cquick" onclick="cq('Water saving techniques')">Water saving</button>
+    <button class="cquick" onclick="cq('What is Climate Dilemma?')">The game</button>
+  </div>
+  <div class="chat-in-row">
+    <input type="text" id="chatInput" placeholder="Type a question..." onkeydown="if(event.key==='Enter')sendChat()">
+    <button onclick="sendChat()"><i class="ti ti-send" aria-hidden="true"></i></button>
+  </div>
+</div>
+
+<script>
+const INFO_CARDS = [
+  {id:1,cat:'smartfarm',icon:'🤖',tag:'Smart farming',tagClass:'',title:'What is smart farming?',desc:'Using sensors, AI and data to grow more with less.',
+   body:`<p>Smart farming combines digital technology with agriculture to improve efficiency, reduce waste, and increase yields.</p><h4>Key technologies</h4><ul><li>IoT sensors to monitor soil moisture, temperature, and nutrients in real time</li><li>Drone-based crop monitoring for early pest and disease detection</li><li>Automated irrigation systems that reduce water use by up to 40%</li><li>AI-powered yield prediction and weather forecasting</li></ul><h4>Why it matters for Laos</h4><p>71% of survey respondents believe smart farming can help address Laos' agricultural challenges. The main barrier is not technology availability — it's awareness and trust. That's exactly what Seed to Lead is trying to change.</p><h4>Getting started</h4><ul><li>Soil moisture sensors start at $20–50 per unit</li><li>Mobile apps like PlantVillage offer free crop disease identification</li><li>FAO provides free smart farming guides at fao.org</li></ul>`},
+  {id:2,cat:'water',icon:'💧',tag:'Water management',tagClass:'water',title:'Drip irrigation: saving 40% water',desc:'Simple systems deliver water directly to plant roots.',
+   body:`<p>Drip irrigation is one of the most effective ways to reduce water use in agriculture, delivering water directly to the root zone of plants rather than flooding fields.</p><h4>Benefits</h4><ul><li>Reduces water consumption by 30–50% compared to flood irrigation</li><li>Reduces fertilizer waste by delivering nutrients directly to roots</li><li>Reduces weed growth between rows</li><li>Works on hillside terrain where flood irrigation is impossible</li></ul><h4>Cost and setup</h4><ul><li>Basic drip kits for small plots start at $50–100</li><li>Can be built from locally available tubing with small holes drilled in</li><li>Payback period typically 1–2 growing seasons through water and crop savings</li></ul><h4>Relevance to Laos</h4><p>In Laos, water shortages affect many rural communities for 3+ months per year. Drip irrigation can help farmers maintain productivity during dry seasons without depleting groundwater reserves.</p>`},
+  {id:3,cat:'climate',icon:'🌡️',tag:'Climate change',tagClass:'climate',title:'How climate change affects Laos',desc:'Floods, droughts and unpredictable seasons are increasing.',
+   body:`<p>Laos is highly vulnerable to climate change due to its heavy reliance on rain-fed agriculture and the Mekong River ecosystem.</p><h4>Key impacts observed</h4><ul><li>Monsoon rainfall becoming more intense but shorter — flooding then drought in the same season</li><li>Dry season extending 2–4 weeks longer than 20 years ago</li><li>Mekong River water levels increasingly unpredictable due to upstream dam construction and rainfall changes</li><li>Increased frequency of flash floods destroying crops and infrastructure</li></ul><h4>Agricultural consequences</h4><ul><li>Rice yields declining in some regions due to heat stress during flowering</li><li>Pest and disease pressure increasing with warmer, wetter conditions</li><li>Soil erosion worsening on hillside farms</li></ul><h4>What farmers can do</h4><ul><li>Switch to climate-resilient crop varieties developed for heat and drought tolerance</li><li>Diversify crops to reduce dependence on single harvests</li><li>Build small water storage ponds to capture rain during wet season</li></ul>`},
+  {id:4,cat:'tech',icon:'📱',tag:'Technology',tagClass:'tech',title:'Free farming apps to know',desc:'Digital tools available now on any smartphone.',
+   body:`<p>Several free mobile applications can help farmers access agricultural knowledge without internet connectivity or expensive equipment.</p><h4>Recommended apps</h4><ul><li><strong>PlantVillage Nuru</strong> — AI-powered crop disease identification, works offline, free</li><li><strong>iCow</strong> — livestock management and market price information</li><li><strong>AgroTutor</strong> — agronomic advice tailored to specific regions</li><li><strong>WeFarm</strong> — farmer-to-farmer knowledge sharing via SMS (no smartphone needed)</li><li><strong>Weather by Windy</strong> — detailed agricultural weather forecasting</li></ul><h4>Barriers to adoption in Laos</h4><p>Our survey found that technology adoption is difficult not because apps don't exist, but because:</p><ul><li>Awareness is low — many farmers don't know these tools exist</li><li>Connectivity is limited in rural areas</li><li>Trust must be built before farmers change long-established practices</li></ul><p>This is the core insight behind the Seed to Lead project.</p>`},
+  {id:5,cat:'smartfarm',icon:'🌱',tag:'Smart farming',tagClass:'',title:'Soil health: the foundation',desc:'Healthy soil means higher yields and less fertilizer.',
+   body:`<p>Soil health is the foundation of sustainable agriculture. Improving soil health reduces costs, increases yields, and builds climate resilience.</p><h4>Key soil health principles</h4><ul><li>Minimize soil disturbance — reduce plowing to preserve soil structure and microorganisms</li><li>Keep soil covered — use mulch or cover crops to prevent erosion and moisture loss</li><li>Maximize plant diversity — rotate different crops to break pest cycles and add nutrients</li><li>Integrate livestock — manure is a free, high-quality fertilizer</li></ul><h4>Simple soil tests</h4><ul><li>Jar test: place soil in water and observe layers to understand composition</li><li>Earthworm count: 10+ worms per cubic foot indicates healthy soil</li><li>Ribbon test: feel texture to estimate clay, silt, and sand content</li></ul><h4>Low-cost improvements</h4><ul><li>Compost from kitchen and crop waste costs almost nothing</li><li>Green manure crops (legumes) add nitrogen for free</li><li>Biochar from crop residues improves water retention</li></ul>`},
+  {id:6,cat:'water',icon:'🏔️',tag:'Water management',tagClass:'water',title:'Rainwater harvesting basics',desc:'Collect and store rain during wet season for dry months.',
+   body:`<p>Rainwater harvesting is the collection and storage of rainwater for use during dry periods. It is one of the most cost-effective water security strategies for smallholder farmers.</p><h4>Simple systems</h4><ul><li>Rooftop collection: gutters channel rain into storage tanks (200–5000 litre capacity)</li><li>Farm ponds: excavated ponds lined with clay or plastic sheeting collect runoff</li><li>Check dams: small earthen barriers slow water flow and allow it to percolate into the ground</li><li>Swales: channels dug along contour lines capture water on hillsides</li></ul><h4>Storage options</h4><ul><li>Corrugated metal tanks — durable and relatively affordable</li><li>Ferrocement tanks — can be built locally from cement and wire</li><li>Natural ponds — lowest cost but highest evaporation losses</li></ul><h4>Relevance to Laos</h4><p>Laos receives 1,300–3,000mm of rain per year — enough to meet agricultural needs if properly stored. The challenge is distribution: 80% falls in 4 months, leaving 8 months of potential drought stress.</p>`},
+  {id:7,cat:'climate',icon:'🌾',tag:'Climate change',tagClass:'climate',title:'Climate-resilient crop varieties',desc:'New rice varieties can handle floods and droughts.',
+   body:`<p>International rice research institutions have developed crop varieties specifically bred to tolerate climate extremes while maintaining high yields.</p><h4>Key varieties for Laos</h4><ul><li>IRRI's Sub1 rice — survives complete submersion for 2 weeks (flood tolerance)</li><li>Drought-tolerant upland rice varieties from IRRI and CIMMYT</li><li>Heat-tolerant varieties for lowland areas experiencing warming temperatures</li><li>Short-duration varieties (90–100 days) that can avoid late-season droughts</li></ul><h4>Where to access</h4><ul><li>Lao National Agriculture and Forestry Research Institute (NAFRI) distributes improved varieties</li><li>FAO Laos runs seed distribution programs in disaster-affected areas</li><li>Farmer seed networks allow community sharing of adapted varieties</li></ul><h4>Beyond rice</h4><ul><li>Cassava is drought-tolerant and provides income during rice failure years</li><li>Legumes fix nitrogen and can be planted between rice seasons</li><li>Homestead vegetable gardens improve nutrition and reduce market dependence</li></ul>`},
+  {id:8,cat:'tech',icon:'🛰️',tag:'Technology',tagClass:'tech',title:'Understanding CBDR in climate policy',desc:'Why advanced nations have greater climate responsibility.',
+   body:`<p>The principle of Common but Differentiated Responsibilities (CBDR) is central to understanding international climate negotiations — and it is built into the Climate Dilemma game.</p><h4>What CBDR means</h4><p>All countries share responsibility for addressing climate change, but the level of responsibility differs based on:</p><ul><li>Historical emissions — developed countries emitted most of the CO₂ that caused current warming</li><li>Current capacity — richer nations have more resources to invest in clean technology</li><li>Vulnerability — developing countries often suffer the most from climate impacts despite contributing least</li></ul><h4>In the Paris Agreement</h4><ul><li>All countries submit Nationally Determined Contributions (NDCs)</li><li>Developed countries committed $100 billion/year in climate finance to developing nations</li><li>This commitment has repeatedly fallen short, fueling "climate justice" movements</li></ul><h4>In Climate Dilemma</h4><p>Advanced nations have a ×2 pollution penalty in the game — directly reflecting the CBDR principle. This creates the central tension: how do you win individually while ensuring the planet survives collectively?</p>`},
+];
+
+let activeFilter='all';
+let currentCard=null;
+let posts=[];
+let currentPost=null;
+let comments={};
+let postIdCounter=100;
+
+function renderCards(){
+  const q=document.getElementById('searchInput').value.toLowerCase();
+  const grid=document.getElementById('infoGrid');
+  const filtered=INFO_CARDS.filter(c=>{
+    const matchFilter=activeFilter==='all'||c.cat===activeFilter;
+    const matchSearch=!q||c.title.toLowerCase().includes(q)||c.desc.toLowerCase().includes(q);
+    return matchFilter&&matchSearch;
+  });
+  grid.innerHTML=filtered.map(c=>`
+    <div class="info-card" onclick="openDetail(${c.id})">
+      <div class="card-thumb" style="background:${thumbBg(c.cat)}">${c.icon}</div>
+      <div class="card-body">
+        <span class="card-tag ${c.tagClass}">${c.tag}</span>
+        <div class="card-title">${c.title}</div>
+        <div class="card-desc">${c.desc}</div>
+        <div class="card-meta">
+          <span class="card-read"><i class="ti ti-clock" aria-hidden="true"></i> 3 min read</span>
+          <button class="card-save" onclick="event.stopPropagation()" aria-label="Save"><i class="ti ti-bookmark" aria-hidden="true"></i></button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function thumbBg(cat){
+  if(cat==='smartfarm')return '#EAF3DE';
+  if(cat==='water')return '#E6F1FB';
+  if(cat==='climate')return '#FCEBEB';
+  if(cat==='tech')return '#EEEDFE';
+  return '#f5f5f2';
+}
+
+function setFilter(f,el){
+  activeFilter=f;
+  document.querySelectorAll('.pill').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
+  renderCards();
+}
+
+function filterCards(){renderCards();}
+
+function openDetail(id){
+  const c=INFO_CARDS.find(x=>x.id===id);
+  if(!c)return;
+  document.getElementById('detailIcon').textContent=c.icon;
+  document.getElementById('detailTag').innerHTML=`<span class="card-tag ${c.tagClass}" style="margin-bottom:.75rem;display:inline-block;">${c.tag}</span>`;
+  document.getElementById('detailTitle').textContent=c.title;
+  document.getElementById('detailBody').innerHTML=c.body;
+  document.getElementById('detailOverlay').classList.add('open');
+}
+
+function closeDetail(){
+  document.getElementById('detailOverlay').classList.remove('open');
+}
+
+function initPosts(){
+  posts=[
+    {id:1,author:'Khamla V.',initials:'KV',cat:'water',catLabel:'Water management',title:'3 months without tap water — my family\'s experience',content:'Our village in Vientiane province had no running water for almost 3 months last year. We relied on a shared groundwater pump, but the water tasted strange and some children got sick. Has anyone else experienced this? How did you manage?',time:'2 days ago',likes:14,liked:false},
+    {id:2,author:'Somsak P.',initials:'SP',cat:'smartfarm',catLabel:'Smart farming',title:'Tried drip irrigation for the first time — results after 2 months',content:'My neighbor suggested trying drip irrigation for our rice paddies. I was skeptical but the results are surprising. Water use is down significantly and the plants look healthier. Happy to share details about how we set it up if anyone is interested.',time:'4 days ago',likes:23,liked:false},
+    {id:3,author:'Bounta L.',initials:'BL',cat:'climate',catLabel:'Climate change',title:'Flooding destroyed half my rice crop — what can I do?',content:'The floods came earlier than expected this year and about half of my paddy was submerged for 10 days. Most of the rice did not recover. I heard there are flood-tolerant rice varieties — does anyone know how to get seeds in Savannakhet province?',time:'1 week ago',likes:31,liked:false},
+    {id:4,author:'Hyewon Park',initials:'HP',cat:'general',catLabel:'General',title:'Climate Dilemma game — try it and share your thoughts!',content:'Hi everyone, we\'re students from Ulsan National University in Korea working on a project about climate change and Laos agriculture. We made a board game + app that simulates international climate negotiations. Would love for you to try it and give feedback!',time:'2 weeks ago',likes:8,liked:false},
+  ];
+  comments={1:[{author:'Malee S.',initials:'MS',text:'Same happened in our area. We had to carry water from the river which was very exhausting.',time:'1 day ago'}],2:[{author:'Khamla V.',initials:'KV',text:'Please share the details! We are thinking of trying this too.',time:'3 days ago'}],3:[],4:[]};
+  renderPosts();
+}
+
+function renderPosts(){
+  const catColors={smartfarm:'background:#EAF3DE;color:#27500A',water:'background:#E6F1FB;color:#0C447C',climate:'background:#FCEBEB;color:#791F1F',general:'background:#f5f5f2;color:#555'};
+  document.getElementById('postList').innerHTML=posts.map(p=>`
+    <div class="post-item" onclick="openPost(${p.id})">
+      <div class="post-top">
+        <div class="post-avatar">${p.initials}</div>
+        <div>
+          <div class="post-author">${p.author}</div>
+          <div class="post-time">${p.time}</div>
+        </div>
+        <span class="post-cat" style="${catColors[p.cat]||catColors.general};padding:2px 8px;border-radius:20px;font-size:11px;font-weight:500;">${p.catLabel}</span>
+      </div>
+      <div class="post-subject">${p.title}</div>
+      <div class="post-preview">${p.content}</div>
+      <div class="post-footer">
+        <div class="post-stat"><i class="ti ti-heart" aria-hidden="true"></i> ${p.likes}</div>
+        <div class="post-stat"><i class="ti ti-message-circle" aria-hidden="true"></i> ${(comments[p.id]||[]).length}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function openPost(id){
+  const p=posts.find(x=>x.id===id);
+  if(!p)return;
+  currentPost=p;
+  document.getElementById('postList').style.display='none';
+  document.getElementById('postForm').style.display='none';
+  const det=document.getElementById('postDetail');
+  det.classList.add('open');
+  const cms=comments[p.id]||[];
+  det.querySelector('#postDetailContent').innerHTML=`
+    <div class="pd-title">${p.title}</div>
+    <div class="pd-meta">
+      <div class="post-avatar">${p.initials}</div>
+      <div>
+        <div class="post-author" style="font-size:13px;font-weight:500;">${p.author}</div>
+        <div class="post-time">${p.time}</div>
+      </div>
+    </div>
+    <div class="pd-body">${p.content}</div>
+    <button class="like-btn ${p.liked?'liked':''}" onclick="toggleLike(${p.id})">
+      <i class="ti ti-heart" aria-hidden="true"></i> ${p.liked?'Liked':'Like'} · ${p.likes}
+    </button>
+    <div class="comment-section">
+      <div class="comment-title">${cms.length} comment${cms.length!==1?'s':''}</div>
+      <div id="commentList">${cms.map(c=>`
+        <div class="comment-item">
+          <div class="post-avatar" style="flex-shrink:0;">${c.initials}</div>
+          <div class="comment-body">
+            <span class="comment-author">${c.author}</span><span class="comment-time">${c.time}</span>
+            <div class="comment-text">${c.text}</div>
+          </div>
+        </div>
+      `).join('')}</div>
+      <div class="comment-input-row">
+        <input type="text" id="commentInput" placeholder="Add a comment...">
+        <button onclick="addComment(${p.id})">Post</button>
+      </div>
+    </div>
+  `;
+}
+
+function closePostDetail(){
+  document.getElementById('postDetail').classList.remove('open');
+  document.getElementById('postList').style.display='flex';
+  currentPost=null;
+}
+
+function toggleLike(id){
+  const p=posts.find(x=>x.id===id);
+  if(!p)return;
+  p.liked=!p.liked;
+  p.likes+=p.liked?1:-1;
+  openPost(id);
+  renderPosts();
+}
+
+function addComment(postId){
+  const inp=document.getElementById('commentInput');
+  const txt=inp.value.trim();
+  if(!txt)return;
+  if(!comments[postId])comments[postId]=[];
+  comments[postId].push({author:'You',initials:'U',text:txt,time:'Just now'});
+  inp.value='';
+  openPost(postId);
+  renderPosts();
+}
+
+function togglePostForm(){
+  const f=document.getElementById('postForm');
+  f.style.display=f.style.display==='none'?'block':'none';
+}
+
+function submitPost(){
+  const title=document.getElementById('postTitle').value.trim();
+  const content=document.getElementById('postContent').value.trim();
+  const cat=document.getElementById('postCat').value;
+  if(!title||!content){alert('Please fill in title and content.');return;}
+  const catLabels={smartfarm:'Smart farming',water:'Water management',climate:'Climate change',general:'General'};
+  const newPost={id:postIdCounter++,author:'You',initials:'U',cat:cat||'general',catLabel:catLabels[cat]||'General',title,content,time:'Just now',likes:0,liked:false};
+  posts.unshift(newPost);
+  comments[newPost.id]=[];
+  document.getElementById('postTitle').value='';
+  document.getElementById('postContent').value='';
+  document.getElementById('postCat').value='';
+  togglePostForm();
+  renderPosts();
+}
+
+function showPage(id,btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  btn.classList.add('active');
+  if(id==='community'){
+    document.getElementById('postDetail').classList.remove('open');
+    document.getElementById('postList').style.display='flex';
+  }
+}
+
+function toggleChat(){
+  const p=document.getElementById('chatPanel');
+  p.classList.toggle('open');
+  if(p.classList.contains('open'))document.getElementById('chatInput').focus();
+}
+
+function cq(q){
+  document.getElementById('chatInput').value=q;
+  sendChat();
+}
+
+async function sendChat(){
+  const inp=document.getElementById('chatInput');
+  const msg=inp.value.trim();
+  if(!msg)return;
+  inp.value='';
+  addCMsg(msg,'user');
+  document.getElementById('chatQuicks').style.display='none';
+  const typing=addTypingDots();
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-6',
+        max_tokens:1000,
+        system:`You are Seed AI, the assistant for the Seed to Lead agricultural platform — a GGC 2026 Korea-Laos project by Ulsan National University.
+
+Your role: help farmers and students learn about sustainable agriculture, climate-smart farming, water management, and the Seed to Lead project.
+
+Key knowledge:
+- Smart farming: IoT sensors, drip irrigation (saves 30-50% water), free apps like PlantVillage Nuru
+- Water management: drip irrigation, rainwater harvesting, farm ponds
+- Climate change impacts on Laos: longer dry seasons, unpredictable monsoons, flood-tolerant rice varieties (Sub1 from IRRI)
+- Climate Dilemma game: 6 countries, 5 rounds, reflects CBDR principle from Paris Agreement, pollution track hits 20 = everyone loses
+- Seed strategy: planting awareness in students today so they become leaders who enable technology transfer in 10-20 years
+- Survey data: 91% agree tech fails without community understanding, 71% believe smart farming helps Laos, +71% cooperation awareness after game
+- Partners: FAO Laos, KOICA, IFAD
+
+Tone: warm, practical, concise. Keep answers under 120 words. If asked about farming, give specific actionable advice. Always be helpful.`,
+        messages:[{role:'user',content:msg}]
+      })
+    });
+    const data=await res.json();
+    typing.remove();
+    addCMsg(data.content?.[0]?.text||'Sorry, try again!','bot');
+  }catch(e){
+    typing.remove();
+    addCMsg('Connection error. Please try again.','bot');
+  }
+}
+
+function addCMsg(text,role){
+  const msgs=document.getElementById('chatMsgs');
+  const d=document.createElement('div');
+  d.className=`cmsg cmsg-${role}`;
+  d.innerHTML=text.replace(/\n/g,'<br>');
+  msgs.appendChild(d);
+  msgs.scrollTop=msgs.scrollHeight;
+  return d;
+}
+
+function addTypingDots(){
+  const msgs=document.getElementById('chatMsgs');
+  const d=document.createElement('div');
+  d.className='ctyping';
+  d.innerHTML='<div class="cdots"><span></span><span></span><span></span></div>';
+  msgs.appendChild(d);
+  msgs.scrollTop=msgs.scrollHeight;
+  return d;
+}
+
+renderCards();
+initPosts();
+</script>
