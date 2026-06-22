@@ -1,18 +1,29 @@
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seed to Lead — Laos Agricultural Platform</title>
+<style>
+body{margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#ffffff;color:#1a1a1a;}
+.ticon{width:1em;height:1em;display:inline-block;vertical-align:-0.125em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;}
+</style>
+</head>
+<body>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);}
 
-.app{font-family:var(--font-sans);min-height:600px;display:flex;flex-direction:column;}
+.app{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;display:flex;flex-direction:column;background:#ffffff;}
 
-.top-nav{display:flex;align-items:center;justify-content:space-between;padding:.75rem 1.25rem;border-bottom:.5px solid var(--color-border-tertiary);background:var(--color-background-primary);}
-.logo{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:500;color:var(--color-text-primary);}
+.top-nav{display:flex;align-items:center;justify-content:space-between;padding:.75rem 1.25rem;border-bottom:.5px solid #eeeeea;background:#ffffff;position:sticky;top:0;z-index:30;}
+.logo{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:500;color:#1a1a1a;}
 .logo-dot{width:24px;height:24px;border-radius:50%;background:#3B6D11;display:flex;align-items:center;justify-content:center;}
 .logo-dot i{font-size:13px;color:#fff;}
 .logo span{color:#3B6D11;}
 .tab-row{display:flex;gap:0;}
-.tab{padding:.5rem 1rem;font-size:13px;color:var(--color-text-secondary);cursor:pointer;border-bottom:2px solid transparent;transition:all .15s;background:none;border-top:none;border-left:none;border-right:none;font-family:var(--font-sans);}
-.tab:hover{color:var(--color-text-primary);}
+.tab{padding:.5rem 1rem;font-size:13px;color:#666666;cursor:pointer;border-bottom:2px solid transparent;transition:all .15s;background:none;border-top:none;border-left:none;border-right:none;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;}
+.tab:hover{color:#1a1a1a;}
 .tab.active{color:#3B6D11;border-bottom-color:#3B6D11;font-weight:500;}
 .nav-right{display:flex;align-items:center;gap:8px;}
 .avatar{width:30px;height:30px;border-radius:50%;background:#EAF3DE;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;color:#3B6D11;cursor:pointer;}
@@ -21,14 +32,14 @@
 .page.active{display:block;}
 
 .search-bar{display:flex;gap:8px;margin-bottom:1.25rem;}
-.search-bar input{flex:1;padding:.5rem .875rem;border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);font-size:13px;font-family:var(--font-sans);background:var(--color-background-primary);color:var(--color-text-primary);outline:none;}
+.search-bar input{flex:1;padding:.5rem .875rem;border:.5px solid #e0e0dc;border-radius:8px;font-size:13px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#ffffff;color:#1a1a1a;outline:none;}
 .search-bar input:focus{border-color:#3B6D11;}
 .filter-pills{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1.25rem;}
-.pill{padding:4px 12px;border-radius:20px;border:.5px solid var(--color-border-secondary);font-size:12px;color:var(--color-text-secondary);cursor:pointer;background:var(--color-background-primary);}
+.pill{padding:4px 12px;border-radius:20px;border:.5px solid #e0e0dc;font-size:12px;color:#666666;cursor:pointer;background:#ffffff;}
 .pill:hover,.pill.active{background:#EAF3DE;color:#27500A;border-color:#97C459;}
 
 .info-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;}
-.info-card{background:var(--color-background-primary);border:.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;cursor:pointer;transition:border-color .15s;}
+.info-card{background:#ffffff;border:.5px solid #eeeeea;border-radius:12px;overflow:hidden;cursor:pointer;transition:border-color .15s;}
 .info-card:hover{border-color:#97C459;}
 .card-thumb{height:90px;display:flex;align-items:center;justify-content:center;font-size:36px;}
 .card-body{padding:.875rem;}
@@ -37,92 +48,93 @@
 .card-tag.climate{background:#FCEBEB;color:#791F1F;}
 .card-tag.tech{background:#EEEDFE;color:#26215C;}
 .card-tag.community{background:#FAEEDA;color:#633806;}
-.card-title{font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:4px;line-height:1.4;}
-.card-desc{font-size:12px;color:var(--color-text-secondary);line-height:1.5;}
+.card-tag.support{background:#FFF2D6;color:#7A4E00;}
+.card-title{font-size:13px;font-weight:500;color:#1a1a1a;margin-bottom:4px;line-height:1.4;}
+.card-desc{font-size:12px;color:#666666;line-height:1.5;}
 .card-meta{display:flex;justify-content:space-between;align-items:center;margin-top:.625rem;}
-.card-read{font-size:11px;color:var(--color-text-secondary);}
-.card-save{background:none;border:none;cursor:pointer;color:var(--color-text-secondary);font-size:15px;padding:2px 4px;}
+.card-read{font-size:11px;color:#666666;}
+.card-save{background:none;border:none;cursor:pointer;color:#666666;font-size:15px;padding:2px 4px;}
 .card-save:hover{color:#3B6D11;}
 
-.detail-overlay{display:none;position:absolute;inset:0;background:var(--color-background-primary);z-index:10;overflow-y:auto;padding:1.25rem;}
+.detail-overlay{display:none;position:fixed;inset:0;background:#ffffff;z-index:40;overflow-y:auto;padding:1.25rem;}
 .detail-overlay.open{display:block;}
-.detail-back{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--color-text-secondary);cursor:pointer;margin-bottom:1rem;background:none;border:none;font-family:var(--font-sans);}
+.detail-back{display:flex;align-items:center;gap:6px;font-size:13px;color:#666666;cursor:pointer;margin-bottom:1rem;background:none;border:none;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;}
 .detail-back:hover{color:#3B6D11;}
 .detail-icon{font-size:48px;margin-bottom:1rem;}
-.detail-title{font-size:18px;font-weight:500;color:var(--color-text-primary);margin-bottom:.5rem;}
-.detail-body{font-size:14px;color:var(--color-text-secondary);line-height:1.75;}
-.detail-body h4{font-size:14px;font-weight:500;color:var(--color-text-primary);margin:1rem 0 .25rem;}
+.detail-title{font-size:18px;font-weight:500;color:#1a1a1a;margin-bottom:.5rem;}
+.detail-body{font-size:14px;color:#666666;line-height:1.75;}
+.detail-body h4{font-size:14px;font-weight:500;color:#1a1a1a;margin:1rem 0 .25rem;}
 .detail-body ul{padding-left:1.25rem;}
 .detail-body li{margin-bottom:.25rem;}
 
 .comm-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;}
-.comm-title{font-size:15px;font-weight:500;color:var(--color-text-primary);}
-.btn-post{padding:.5rem 1rem;border-radius:var(--border-radius-md);background:#3B6D11;color:#fff;border:none;font-size:13px;font-weight:500;cursor:pointer;font-family:var(--font-sans);display:flex;align-items:center;gap:6px;}
-.post-form{background:var(--color-background-secondary);border-radius:var(--border-radius-lg);padding:1rem;margin-bottom:1rem;border:.5px solid var(--color-border-tertiary);}
-.post-form input,.post-form textarea,.post-form select{width:100%;padding:.5rem .75rem;border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);font-size:13px;font-family:var(--font-sans);background:var(--color-background-primary);color:var(--color-text-primary);outline:none;margin-bottom:8px;}
+.comm-title{font-size:15px;font-weight:500;color:#1a1a1a;}
+.btn-post{padding:.5rem 1rem;border-radius:8px;background:#3B6D11;color:#fff;border:none;font-size:13px;font-weight:500;cursor:pointer;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex;align-items:center;gap:6px;}
+.post-form{background:#f5f5f2;border-radius:12px;padding:1rem;margin-bottom:1rem;border:.5px solid #eeeeea;}
+.post-form input,.post-form textarea,.post-form select{width:100%;padding:.5rem .75rem;border:.5px solid #e0e0dc;border-radius:8px;font-size:13px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#ffffff;color:#1a1a1a;outline:none;margin-bottom:8px;}
 .post-form textarea{min-height:80px;resize:vertical;}
 .post-form input:focus,.post-form textarea:focus{border-color:#3B6D11;}
 .form-row{display:flex;gap:8px;justify-content:flex-end;}
-.btn-cancel{padding:.4rem .875rem;border-radius:var(--border-radius-md);background:none;border:.5px solid var(--color-border-secondary);font-size:13px;cursor:pointer;color:var(--color-text-secondary);font-family:var(--font-sans);}
-.btn-submit{padding:.4rem .875rem;border-radius:var(--border-radius-md);background:#3B6D11;color:#fff;border:none;font-size:13px;font-weight:500;cursor:pointer;font-family:var(--font-sans);}
+.btn-cancel{padding:.4rem .875rem;border-radius:8px;background:none;border:.5px solid #e0e0dc;font-size:13px;cursor:pointer;color:#666666;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;}
+.btn-submit{padding:.4rem .875rem;border-radius:8px;background:#3B6D11;color:#fff;border:none;font-size:13px;font-weight:500;cursor:pointer;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;}
 
 .post-list{display:flex;flex-direction:column;gap:10px;}
-.post-item{background:var(--color-background-primary);border:.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem 1.25rem;cursor:pointer;transition:border-color .15s;}
+.post-item{background:#ffffff;border:.5px solid #eeeeea;border-radius:12px;padding:1rem 1.25rem;cursor:pointer;transition:border-color .15s;}
 .post-item:hover{border-color:#97C459;}
 .post-top{display:flex;align-items:center;gap:8px;margin-bottom:.5rem;}
 .post-avatar{width:26px;height:26px;border-radius:50%;background:#EAF3DE;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;color:#3B6D11;flex-shrink:0;}
-.post-author{font-size:12px;font-weight:500;color:var(--color-text-primary);}
-.post-time{font-size:11px;color:var(--color-text-secondary);}
+.post-author{font-size:12px;font-weight:500;color:#1a1a1a;}
+.post-time{font-size:11px;color:#666666;}
 .post-cat{margin-left:auto;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:500;}
-.post-subject{font-size:14px;font-weight:500;color:var(--color-text-primary);margin-bottom:4px;}
-.post-preview{font-size:12px;color:var(--color-text-secondary);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.post-subject{font-size:14px;font-weight:500;color:#1a1a1a;margin-bottom:4px;}
+.post-preview{font-size:12px;color:#666666;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
 .post-footer{display:flex;gap:12px;margin-top:.625rem;}
-.post-stat{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--color-text-secondary);}
+.post-stat{display:flex;align-items:center;gap:4px;font-size:11px;color:#666666;}
 .post-stat i{font-size:13px;}
 
 .post-detail{display:none;}
 .post-detail.open{display:block;}
-.post-back{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--color-text-secondary);cursor:pointer;margin-bottom:1rem;background:none;border:none;font-family:var(--font-sans);}
+.post-back{display:flex;align-items:center;gap:6px;font-size:13px;color:#666666;cursor:pointer;margin-bottom:1rem;background:none;border:none;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;}
 .post-back:hover{color:#3B6D11;}
-.pd-title{font-size:17px;font-weight:500;color:var(--color-text-primary);margin-bottom:.75rem;}
-.pd-meta{display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;padding-bottom:1rem;border-bottom:.5px solid var(--color-border-tertiary);}
-.pd-body{font-size:14px;color:var(--color-text-secondary);line-height:1.8;margin-bottom:1.5rem;}
-.comment-section{border-top:.5px solid var(--color-border-tertiary);padding-top:1rem;}
-.comment-title{font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:.75rem;}
+.pd-title{font-size:17px;font-weight:500;color:#1a1a1a;margin-bottom:.75rem;}
+.pd-meta{display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;padding-bottom:1rem;border-bottom:.5px solid #eeeeea;}
+.pd-body{font-size:14px;color:#666666;line-height:1.8;margin-bottom:1.5rem;}
+.comment-section{border-top:.5px solid #eeeeea;padding-top:1rem;}
+.comment-title{font-size:13px;font-weight:500;color:#1a1a1a;margin-bottom:.75rem;}
 .comment-item{display:flex;gap:8px;margin-bottom:.875rem;}
 .comment-body{flex:1;}
-.comment-author{font-size:12px;font-weight:500;color:var(--color-text-primary);}
-.comment-time{font-size:11px;color:var(--color-text-secondary);margin-left:6px;}
-.comment-text{font-size:13px;color:var(--color-text-secondary);margin-top:3px;line-height:1.6;}
+.comment-author{font-size:12px;font-weight:500;color:#1a1a1a;}
+.comment-time{font-size:11px;color:#666666;margin-left:6px;}
+.comment-text{font-size:13px;color:#666666;margin-top:3px;line-height:1.6;}
 .comment-input-row{display:flex;gap:8px;margin-top:.75rem;}
-.comment-input-row input{flex:1;padding:.4rem .75rem;border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);font-size:13px;font-family:var(--font-sans);background:var(--color-background-primary);color:var(--color-text-primary);outline:none;}
+.comment-input-row input{flex:1;padding:.4rem .75rem;border:.5px solid #e0e0dc;border-radius:8px;font-size:13px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#ffffff;color:#1a1a1a;outline:none;}
 .comment-input-row input:focus{border-color:#3B6D11;}
-.comment-input-row button{padding:.4rem .875rem;border-radius:var(--border-radius-md);background:#3B6D11;color:#fff;border:none;font-size:13px;cursor:pointer;font-family:var(--font-sans);}
+.comment-input-row button{padding:.4rem .875rem;border-radius:8px;background:#3B6D11;color:#fff;border:none;font-size:13px;cursor:pointer;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;}
 
-.like-btn{display:flex;align-items:center;gap:4px;padding:.375rem .75rem;border-radius:var(--border-radius-md);border:.5px solid var(--color-border-secondary);font-size:13px;cursor:pointer;background:var(--color-background-primary);color:var(--color-text-secondary);font-family:var(--font-sans);}
+.like-btn{display:flex;align-items:center;gap:4px;padding:.375rem .75rem;border-radius:8px;border:.5px solid #e0e0dc;font-size:13px;cursor:pointer;background:#ffffff;color:#666666;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;}
 .like-btn.liked{background:#EAF3DE;border-color:#97C459;color:#27500A;}
 
-.about-hero{background:#EAF3DE;border-radius:var(--border-radius-lg);padding:1.5rem;margin-bottom:1.25rem;}
+.about-hero{background:#EAF3DE;border-radius:12px;padding:1.5rem;margin-bottom:1.25rem;}
 .about-eyebrow{font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#3B6D11;margin-bottom:.375rem;}
 .about-title{font-size:20px;font-weight:500;color:#173404;margin-bottom:.5rem;}
 .about-sub{font-size:13px;color:#27500A;line-height:1.7;}
 .about-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:1.25rem;}
-.astat{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:.875rem;text-align:center;}
+.astat{background:#f5f5f2;border-radius:8px;padding:.875rem;text-align:center;}
 .astat-num{font-size:22px;font-weight:500;color:#3B6D11;}
-.astat-label{font-size:11px;color:var(--color-text-secondary);margin-top:2px;line-height:1.4;}
+.astat-label{font-size:11px;color:#666666;margin-top:2px;line-height:1.4;}
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:1.25rem;}
-.about-card{background:var(--color-background-primary);border:.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem;}
-.about-card-title{font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:.375rem;display:flex;align-items:center;gap:6px;}
+.about-card{background:#ffffff;border:.5px solid #eeeeea;border-radius:12px;padding:1rem;}
+.about-card-title{font-size:13px;font-weight:500;color:#1a1a1a;margin-bottom:.375rem;display:flex;align-items:center;gap:6px;}
 .about-card-title i{font-size:16px;color:#3B6D11;}
-.about-card-body{font-size:12px;color:var(--color-text-secondary);line-height:1.6;}
+.about-card-body{font-size:12px;color:#666666;line-height:1.6;}
 .partners-row{display:flex;gap:8px;flex-wrap:wrap;}
-.partner-badge{padding:.375rem .875rem;border-radius:var(--border-radius-md);background:var(--color-background-secondary);border:.5px solid var(--color-border-tertiary);font-size:12px;font-weight:500;color:var(--color-text-primary);}
+.partner-badge{padding:.375rem .875rem;border-radius:8px;background:#f5f5f2;border:.5px solid #eeeeea;font-size:12px;font-weight:500;color:#1a1a1a;}
 
-.chat-bubble{position:fixed;bottom:1rem;right:1rem;width:40px;height:40px;border-radius:50%;background:#3B6D11;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 12px rgba(59,109,17,.3);z-index:50;}
+.chat-bubble{position:fixed;bottom:1rem;right:1rem;width:40px;height:40px;border-radius:50%;background:#3B6D11;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 12px rgba(59,109,17,.3);z-index:200;}
 .chat-bubble i{font-size:18px;color:#fff;}
-.chat-panel{position:fixed;bottom:3.5rem;right:1rem;width:300px;height:420px;background:var(--color-background-primary);border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);z-index:49;display:none;flex-direction:column;overflow:hidden;}
+.chat-panel{position:fixed;bottom:3.5rem;right:1rem;width:300px;height:420px;background:#ffffff;border:.5px solid #e0e0dc;border-radius:12px;z-index:199;display:none;flex-direction:column;overflow:hidden;}
 .chat-panel.open{display:flex;}
-.chat-ph{padding:.875rem 1rem;background:#EAF3DE;border-bottom:.5px solid var(--color-border-tertiary);display:flex;align-items:center;gap:8px;}
+.chat-ph{padding:.875rem 1rem;background:#EAF3DE;border-bottom:.5px solid #eeeeea;display:flex;align-items:center;gap:8px;}
 .chat-ph-icon{width:28px;height:28px;border-radius:50%;background:#3B6D11;display:flex;align-items:center;justify-content:center;}
 .chat-ph-icon i{font-size:14px;color:#fff;}
 .chat-ph-name{font-size:13px;font-weight:500;color:#173404;}
@@ -130,21 +142,21 @@
 .chat-ph-close{margin-left:auto;background:none;border:none;cursor:pointer;color:#3B6D11;font-size:16px;}
 .chat-msgs{flex:1;overflow-y:auto;padding:.875rem;display:flex;flex-direction:column;gap:.625rem;}
 .cmsg{max-width:82%;padding:.5rem .75rem;border-radius:10px;font-size:12px;line-height:1.55;}
-.cmsg-bot{background:var(--color-background-secondary);color:var(--color-text-primary);border-radius:3px 10px 10px 10px;align-self:flex-start;}
+.cmsg-bot{background:#f5f5f2;color:#1a1a1a;border-radius:3px 10px 10px 10px;align-self:flex-start;}
 .cmsg-user{background:#3B6D11;color:#fff;border-radius:10px 3px 10px 10px;align-self:flex-end;}
-.ctyping{background:var(--color-background-secondary);border-radius:3px 10px 10px 10px;align-self:flex-start;padding:.5rem .75rem;}
+.ctyping{background:#f5f5f2;border-radius:3px 10px 10px 10px;align-self:flex-start;padding:.5rem .75rem;}
 .cdots{display:flex;gap:3px;}
-.cdots span{width:5px;height:5px;border-radius:50%;background:var(--color-text-secondary);animation:bounce .8s ease-in-out infinite;}
+.cdots span{width:5px;height:5px;border-radius:50%;background:#666666;animation:bounce .8s ease-in-out infinite;}
 .cdots span:nth-child(2){animation-delay:.16s;}
 .cdots span:nth-child(3){animation-delay:.32s;}
 @keyframes bounce{0%,80%,100%{transform:translateY(0);}40%{transform:translateY(-5px);}}
-.chat-quick-row{padding:.375rem .75rem;border-top:.5px solid var(--color-border-tertiary);display:flex;gap:4px;flex-wrap:wrap;}
-.cquick{padding:3px 8px;border-radius:20px;border:.5px solid var(--color-border-secondary);font-size:11px;color:var(--color-text-secondary);cursor:pointer;background:var(--color-background-primary);}
+.chat-quick-row{padding:.375rem .75rem;border-top:.5px solid #eeeeea;display:flex;gap:4px;flex-wrap:wrap;}
+.cquick{padding:3px 8px;border-radius:20px;border:.5px solid #e0e0dc;font-size:11px;color:#666666;cursor:pointer;background:#ffffff;}
 .cquick:hover{border-color:#3B6D11;color:#3B6D11;}
-.chat-in-row{padding:.625rem .75rem;border-top:.5px solid var(--color-border-tertiary);display:flex;gap:6px;}
-.chat-in-row input{flex:1;padding:.375rem .625rem;border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);font-size:12px;font-family:var(--font-sans);background:var(--color-background-primary);color:var(--color-text-primary);outline:none;}
+.chat-in-row{padding:.625rem .75rem;border-top:.5px solid #eeeeea;display:flex;gap:6px;}
+.chat-in-row input{flex:1;padding:.375rem .625rem;border:.5px solid #e0e0dc;border-radius:8px;font-size:12px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#ffffff;color:#1a1a1a;outline:none;}
 .chat-in-row input:focus{border-color:#3B6D11;}
-.chat-in-row button{padding:.375rem .625rem;background:#3B6D11;color:#fff;border:none;border-radius:var(--border-radius-md);font-size:12px;cursor:pointer;}
+.chat-in-row button{padding:.375rem .625rem;background:#3B6D11;color:#fff;border:none;border-radius:8px;font-size:12px;cursor:pointer;}
 </style>
 
 <h2 class="sr-only">Seed to Lead — Agricultural information platform with community board and AI chatbot for Laos and Korea farmers</h2>
@@ -153,20 +165,22 @@
 
 <div class="top-nav">
   <div class="logo">
-    <div class="logo-dot"><i class="ti ti-plant" aria-hidden="true"></i></div>
+    <div class="logo-dot"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22v-9"/><path d="M12 13C7 13 4 10 4 5c5 0 8 3 8 8Z"/><path d="M12 13c5 0 8-3 8-8-5 0-8 3-8 8Z"/></svg></div>
     Seed <span>to</span> Lead
   </div>
   <div class="tab-row">
-    <button class="tab active" onclick="showPage('info',this)"><i class="ti ti-book-2" aria-hidden="true"></i> Information</button>
-    <button class="tab" onclick="showPage('community',this)"><i class="ti ti-users" aria-hidden="true"></i> Community</button>
-    <button class="tab" onclick="showPage('about',this)"><i class="ti ti-info-circle" aria-hidden="true"></i> About</button>
+    <button class="tab active" onclick="showPage('info',this)"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15Z"/></svg> Information</button>
+    <button class="tab" onclick="showPage('community',this)"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3 2.5-5.5 6-5.5S15 17 15 20"/><path d="M16 8.5a3 3 0 1 1 3.8 2.9"/><path d="M21 20c0-2.4-1.7-4.4-4-5.2"/></svg> Community</button>
+    <button class="tab" onclick="showPage('support',this)"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 14H6.5a2.5 2.5 0 0 1 0-5H10l5.5 1.5L18 13"/><path d="M11 17h4.7c.8 0 1.6-.2 2.2-.7L21 14"/><path d="M16 7.5c0-1.4-1.1-2.5-2.4-2.5-.7 0-1.3.3-1.6.8-.3-.5-.9-.8-1.6-.8-1.3 0-2.4 1.1-2.4 2.5 0 2 4 4.5 4 4.5s4-2.5 4-4.5Z"/></svg> Support</button>
+    <button class="tab" onclick="showPage('game',this)"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="12" rx="4"/><path d="M7 11v3M5.5 12.5h3M16 11h.01M18.5 13h.01"/></svg> Game</button>
+    <button class="tab" onclick="showPage('about',this)"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg> About</button>
   </div>
   <div class="nav-right">
     <div class="avatar">U</div>
   </div>
 </div>
 
-<div style="position:relative;flex:1;overflow:hidden;">
+<div style="position:relative;flex:1;">
 
 <!-- INFO PAGE -->
 <div class="page active" id="page-info">
@@ -181,21 +195,13 @@
     <button class="pill" onclick="setFilter('tech',this)">Technology</button>
   </div>
   <div class="info-grid" id="infoGrid"></div>
-
-  <div class="detail-overlay" id="detailOverlay">
-    <button class="detail-back" onclick="closeDetail()"><i class="ti ti-arrow-left" aria-hidden="true"></i> Back</button>
-    <div class="detail-icon" id="detailIcon"></div>
-    <div id="detailTag"></div>
-    <div class="detail-title" id="detailTitle"></div>
-    <div class="detail-body" id="detailBody"></div>
-  </div>
 </div>
 
 <!-- COMMUNITY PAGE -->
 <div class="page" id="page-community">
   <div class="comm-header">
     <div class="comm-title">Farmer community</div>
-    <button class="btn-post" onclick="togglePostForm()"><i class="ti ti-plus" aria-hidden="true"></i> New post</button>
+    <button class="btn-post" onclick="togglePostForm()"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> New post</button>
   </div>
 
   <div class="post-form" id="postForm" style="display:none;">
@@ -217,8 +223,163 @@
   <div class="post-list" id="postList"></div>
 
   <div class="post-detail" id="postDetail">
-    <button class="post-back" onclick="closePostDetail()"><i class="ti ti-arrow-left" aria-hidden="true"></i> Back to community</button>
+    <button class="post-back" onclick="closePostDetail()"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Back to community</button>
     <div id="postDetailContent"></div>
+  </div>
+</div>
+
+<!-- SUPPORT PAGE -->
+<div class="page" id="page-support">
+  <div style="margin-bottom:1rem;">
+    <div style="font-size:15px;font-weight:500;color:#1a1a1a;margin-bottom:.25rem;">Farmer support programs</div>
+    <div style="font-size:12px;color:#666666;line-height:1.6;">Real programmes Lao farmers can access or apply through — start with your village head or local DAFO office.</div>
+  </div>
+  <div class="info-grid" id="supportGrid"></div>
+</div>
+
+<!-- GAME PAGE -->
+<div class="page" id="page-game">
+
+  <!-- 게임 히어로 -->
+  <div style="background:#EAF3DE;border-radius:12px;padding:1.25rem;margin-bottom:1.25rem;">
+    <div style="display:flex;align-items:flex-start;gap:1rem;">
+      <div style="width:60px;height:60px;border-radius:12px;background:#173404;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;">🌍</div>
+      <div style="flex:1;">
+        <div style="font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#3B6D11;margin-bottom:.2rem;">GGC 2026 — Korea × Laos</div>
+        <div style="font-size:20px;font-weight:600;color:#173404;margin-bottom:.2rem;">Last Summit</div>
+        <div style="font-size:13px;color:#27500A;font-style:italic;margin-bottom:.75rem;">"Cooperate or Collapse"</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <span style="padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;background:#97C459;color:#173404;">Climate simulation</span>
+          <span style="padding:3px 10px;border-radius:20px;font-size:11px;font-weight:500;background:#ffffff;color:#666666;border:.5px solid #e0e0dc;">Strategy</span>
+          <span style="padding:3px 10px;border-radius:20px;font-size:11px;font-weight:500;background:#ffffff;color:#666666;border:.5px solid #e0e0dc;">Educational</span>
+          <span style="padding:3px 10px;border-radius:20px;font-size:11px;font-weight:500;background:#ffffff;color:#666666;border:.5px solid #e0e0dc;">Free</span>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:1rem;flex-wrap:wrap;">
+      <button onclick="document.getElementById('gameEmbedArea').style.display='block';document.getElementById('gameEmbedArea').scrollIntoView({behavior:'smooth'});"
+        style="padding:.6rem 1.2rem;border-radius:8px;background:#3B6D11;color:#fff;border:none;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:6px;">
+        ▶ Play in browser
+      </button>
+      <a href="https://hyengg.itch.io/last-summit" target="_blank" rel="noopener"
+        style="padding:.6rem 1.2rem;border-radius:8px;background:transparent;color:#3B6D11;border:.5px solid #3B6D11;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;text-decoration:none;display:flex;align-items:center;gap:6px;">
+        ↗ Open on itch.io
+      </a>
+    </div>
+  </div>
+
+  <!-- 게임 임베드 영역 -->
+  <div id="gameEmbedArea" style="display:none;margin-bottom:1.25rem;">
+    <iframe src="https://itch.io/embed-upload/14594946?color=3B6D11"
+      allowfullscreen style="width:100%;height:500px;border:none;border-radius:12px;border:.5px solid #eeeeea;"
+      title="Last Summit game"></iframe>
+    <div style="font-size:11px;color:#666666;text-align:center;margin-top:.5rem;">
+      Having trouble loading? <a href="https://hyengg.itch.io/last-summit" target="_blank" style="color:#3B6D11;">Open full screen on itch.io ↗</a>
+    </div>
+  </div>
+
+  <!-- 게임 설명 + 사이드바 -->
+  <div style="display:grid;grid-template-columns:1fr 260px;gap:1.25rem;">
+    <div>
+
+      <!-- 언어 탭 -->
+      <div style="display:flex;border:.5px solid #e0e0dc;border-radius:8px;overflow:hidden;width:fit-content;margin-bottom:1rem;">
+        <button class="glang-tab active" onclick="setGameLang('en',this)" style="padding:.35rem .875rem;font-size:12px;font-weight:500;cursor:pointer;background:#3B6D11;color:#fff;border:none;font-family:inherit;">EN</button>
+        <button class="glang-tab" onclick="setGameLang('ko',this)" style="padding:.35rem .875rem;font-size:12px;font-weight:500;cursor:pointer;background:#ffffff;color:#666666;border:none;font-family:inherit;">한국어</button>
+        <button class="glang-tab" onclick="setGameLang('lo',this)" style="padding:.35rem .875rem;font-size:12px;font-weight:500;cursor:pointer;background:#ffffff;color:#666666;border:none;font-family:inherit;">ລາວ</button>
+      </div>
+
+      <!-- 게임 설명 -->
+      <div style="font-size:13px;font-weight:500;color:#1a1a1a;margin-bottom:.75rem;padding-bottom:.5rem;border-bottom:.5px solid #eeeeea;">About this game</div>
+      <div id="gameDescBody" style="font-size:13px;color:#666666;line-height:1.75;margin-bottom:1.25rem;"></div>
+
+      <!-- 성과 데이터 -->
+      <div style="font-size:13px;font-weight:500;color:#1a1a1a;margin-bottom:.875rem;padding-bottom:.5rem;border-bottom:.5px solid #eeeeea;">Measured impact</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1.25rem;">
+        <div style="background:#f5f5f2;border-radius:10px;padding:1rem;text-align:center;">
+          <div style="font-size:26px;font-weight:600;color:#3B6D11;">+71%</div>
+          <div style="font-size:11px;color:#666666;margin-top:4px;line-height:1.4;">increase in cooperation awareness after playing</div>
+        </div>
+        <div style="background:#f5f5f2;border-radius:10px;padding:1rem;text-align:center;">
+          <div style="font-size:26px;font-weight:600;color:#3B6D11;">88%</div>
+          <div style="font-size:11px;color:#666666;margin-top:4px;line-height:1.4;">would recommend the game to others</div>
+        </div>
+        <div style="background:#f5f5f2;border-radius:10px;padding:1rem;text-align:center;">
+          <div style="font-size:26px;font-weight:600;color:#3B6D11;">4.88</div>
+          <div style="font-size:11px;color:#666666;margin-top:4px;line-height:1.4;">/ 5 — effective climate message delivery</div>
+        </div>
+        <div style="background:#f5f5f2;border-radius:10px;padding:1rem;text-align:center;">
+          <div style="font-size:26px;font-weight:600;color:#3B6D11;">4.75</div>
+          <div style="font-size:11px;color:#666666;margin-top:4px;line-height:1.4;">/ 5 — more immersive than conventional teaching</div>
+        </div>
+      </div>
+
+      <!-- 학생 피드백 -->
+      <div style="background:#EAF3DE;border-radius:10px;padding:1rem;border:.5px solid #97C459;margin-bottom:1.25rem;">
+        <div style="font-size:13px;font-weight:500;color:#173404;margin-bottom:.375rem;">Student feedback</div>
+        <div style="font-size:12px;color:#27500A;font-style:italic;line-height:1.7;">"I realized that no matter how hard one player tries to reduce pollution, if others don't cooperate, the planet collapses. That's exactly how climate change works."</div>
+        <div style="font-size:11px;color:#3B6D11;margin-top:6px;font-weight:500;">— Korean student, post-game survey</div>
+      </div>
+
+      <!-- 피드백 버튼 -->
+      <div style="background:#f5f5f2;border-radius:10px;padding:1rem;border:.5px solid #eeeeea;">
+        <div style="font-size:13px;font-weight:500;color:#1a1a1a;margin-bottom:.375rem;">Share your experience</div>
+        <div style="font-size:12px;color:#666666;line-height:1.6;margin-bottom:.75rem;">Did the game change how you think about climate negotiations? Leave honest feedback on itch.io.</div>
+        <a href="https://hyengg.itch.io/last-summit#comments" target="_blank" rel="noopener"
+          style="display:inline-block;padding:.5rem 1rem;border-radius:8px;background:#3B6D11;color:#fff;font-size:13px;font-weight:500;text-decoration:none;">
+          Leave feedback on itch.io ↗
+        </a>
+      </div>
+    </div>
+
+    <!-- 사이드바 -->
+    <div>
+      <!-- How to play -->
+      <div style="background:#ffffff;border:.5px solid #eeeeea;border-radius:12px;padding:1rem;margin-bottom:1rem;">
+        <div style="font-size:12px;font-weight:500;color:#666666;margin-bottom:.75rem;text-transform:uppercase;letter-spacing:.06em;">How to play</div>
+        <div style="display:flex;flex-direction:column;gap:.625rem;">
+          <div style="display:flex;gap:.625rem;align-items:flex-start;">
+            <div style="width:20px;height:20px;border-radius:50%;background:#EAF3DE;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;color:#3B6D11;flex-shrink:0;margin-top:1px;">1</div>
+            <div style="font-size:12px;color:#666666;line-height:1.55;"><strong style="font-weight:500;color:#1a1a1a;">Choose a nation</strong> — advanced, developing, or neutral. Each has unique strengths and penalties.</div>
+          </div>
+          <div style="display:flex;gap:.625rem;align-items:flex-start;">
+            <div style="width:20px;height:20px;border-radius:50%;background:#EAF3DE;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;color:#3B6D11;flex-shrink:0;margin-top:1px;">2</div>
+            <div style="font-size:12px;color:#666666;line-height:1.55;"><strong style="font-weight:500;color:#1a1a1a;">Play cards</strong> — cooperation cards reduce pollution; self-interest cards boost economy but worsen the planet.</div>
+          </div>
+          <div style="display:flex;gap:.625rem;align-items:flex-start;">
+            <div style="width:20px;height:20px;border-radius:50%;background:#EAF3DE;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;color:#3B6D11;flex-shrink:0;margin-top:1px;">3</div>
+            <div style="font-size:12px;color:#666666;line-height:1.55;"><strong style="font-weight:500;color:#1a1a1a;">Watch the pollution track</strong> — shared by all players. Let it hit 20 and everyone loses.</div>
+          </div>
+          <div style="display:flex;gap:.625rem;align-items:flex-start;">
+            <div style="width:20px;height:20px;border-radius:50%;background:#EAF3DE;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;color:#3B6D11;flex-shrink:0;margin-top:1px;">4</div>
+            <div style="font-size:12px;color:#666666;line-height:1.55;"><strong style="font-weight:500;color:#1a1a1a;">Balance or betray</strong> — highest scorer wins, but only if the planet survives 5 rounds.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 게임 정보 -->
+      <div style="background:#f5f5f2;border-radius:12px;padding:1rem;margin-bottom:1rem;">
+        <div style="font-size:12px;font-weight:500;color:#666666;margin-bottom:.75rem;text-transform:uppercase;letter-spacing:.06em;">Game info</div>
+        <div style="font-size:12px;color:#666666;">
+          <div style="display:flex;justify-content:space-between;padding:.375rem 0;border-bottom:.5px solid #eeeeea;"><span>Platform</span><span style="color:#1a1a1a;font-weight:500;">Browser (HTML5)</span></div>
+          <div style="display:flex;justify-content:space-between;padding:.375rem 0;border-bottom:.5px solid #eeeeea;"><span>Languages</span><span style="color:#1a1a1a;font-weight:500;">EN / 한국어</span></div>
+          <div style="display:flex;justify-content:space-between;padding:.375rem 0;border-bottom:.5px solid #eeeeea;"><span>Session</span><span style="color:#1a1a1a;font-weight:500;">~10 minutes</span></div>
+          <div style="display:flex;justify-content:space-between;padding:.375rem 0;border-bottom:.5px solid #eeeeea;"><span>Price</span><span style="color:#1a1a1a;font-weight:500;">Free</span></div>
+          <div style="display:flex;justify-content:space-between;padding:.375rem 0;"><span>Author</span><span style="color:#1a1a1a;font-weight:500;">hyengg</span></div>
+        </div>
+      </div>
+
+      <!-- 현실 연계 -->
+      <div style="background:#f5f5f2;border-radius:12px;padding:1rem;">
+        <div style="font-size:12px;font-weight:500;color:#666666;margin-bottom:.75rem;text-transform:uppercase;letter-spacing:.06em;">Real-world links</div>
+        <div style="font-size:12px;color:#666666;">
+          <div style="display:flex;justify-content:space-between;padding:.375rem 0;border-bottom:.5px solid #eeeeea;"><span>CBDR principle</span><span style="color:#1a1a1a;font-weight:500;text-align:right;max-width:120px;">Pollution ×2 for advanced nations</span></div>
+          <div style="display:flex;justify-content:space-between;padding:.375rem 0;border-bottom:.5px solid #eeeeea;"><span>Paris Agreement</span><span style="color:#1a1a1a;font-weight:500;text-align:right;max-width:120px;">Collective failure threshold</span></div>
+          <div style="display:flex;justify-content:space-between;padding:.375rem 0;border-bottom:.5px solid #eeeeea;"><span>Tech transfer</span><span style="color:#1a1a1a;font-weight:500;text-align:right;max-width:120px;">Technology cards</span></div>
+          <div style="display:flex;justify-content:space-between;padding:.375rem 0;"><span>Climate justice</span><span style="color:#1a1a1a;font-weight:500;text-align:right;max-width:120px;">Special cards for developing nations</span></div>
+        </div>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -237,47 +398,96 @@
   </div>
   <div class="about-grid">
     <div class="about-card">
-      <div class="about-card-title"><i class="ti ti-device-gamepad-2" aria-hidden="true"></i>Climate Dilemma game</div>
+      <div class="about-card-title"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="12" rx="4"/><path d="M7 11v3M5.5 12.5h3M16 11h.01M18.5 13h.01"/></svg>Climate Dilemma game</div>
       <div class="about-card-body">A climate negotiation simulation — available as a Python digital game and physical card game. 6 nations, 5 rounds, 125+ cards reflecting real international frameworks.</div>
     </div>
     <div class="about-card">
-      <div class="about-card-title"><i class="ti ti-chart-bar" aria-hidden="true"></i>Research & surveys</div>
+      <div class="about-card-title"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 20v-6M12 20V8M17 20v-10"/></svg>Research & surveys</div>
       <div class="about-card-body">Field research and interviews with Lao students. Before/after surveys measuring awareness change. Data shows measurable impact on climate understanding.</div>
     </div>
     <div class="about-card">
-      <div class="about-card-title"><i class="ti ti-brand-facebook" aria-hidden="true"></i>Social media campaign</div>
+      <div class="about-card-title"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 8h-2a2 2 0 0 0-2 2v10M9 13h4"/><circle cx="12" cy="12" r="10"/></svg>Social media campaign</div>
       <div class="about-card-body">Multilingual content (English + Lao) across Facebook, Instagram and TikTok sharing climate-smart agriculture information.</div>
     </div>
     <div class="about-card">
-      <div class="about-card-title"><i class="ti ti-seedling" aria-hidden="true"></i>Seed strategy</div>
+      <div class="about-card-title"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-7"/><path d="M5 9c0 3.9 3.1 7 7 7 0-3.9-3.1-7-7-7Z"/><path d="M19 5c0 4.4-3.6 8-8 8 0-4.4 3.6-8 8-8Z"/></svg>Seed strategy</div>
       <div class="about-card-body">Not changing farmers today — building the generation that will. Today's students become tomorrow's leaders who enable technology transfer.</div>
     </div>
   </div>
-  <div style="margin-bottom:.75rem;font-size:12px;font-weight:500;color:var(--color-text-secondary);">Partner organizations</div>
+  <div style="margin-bottom:.75rem;font-size:12px;font-weight:500;color:#666666;">Partner organizations</div>
   <div class="partners-row">
-    <div class="partner-badge">FAO Laos</div>
-    <div class="partner-badge">KOICA</div>
-    <div class="partner-badge">IFAD</div>
-    <div class="partner-badge">Ulsan National University</div>
+    <a class="partner-badge" href="https://www.fao.org/home/en" target="_blank" rel="noopener" style="text-decoration:none;">FAO Laos</a>
+    <a class="partner-badge" href="https://www.koica.go.kr/sites/koica_kr/index.do" target="_blank" rel="noopener" style="text-decoration:none;">KOICA</a>
+    <a class="partner-badge" href="https://www.ifad.org/en/" target="_blank" rel="noopener" style="text-decoration:none;">IFAD</a>
+    <a class="partner-badge" href="https://www.ulsan.ac.kr/kor/Main.do" target="_blank" rel="noopener" style="text-decoration:none;">Ulsan National University</a>
     <div class="partner-badge">GGC Program</div>
   </div>
-</div>
+
+  <div style="margin:1.25rem 0 .75rem;font-size:12px;font-weight:500;color:#666666;">Follow our project</div>
+  <div class="partners-row">
+    <a class="partner-badge" href="https://www.instagram.com/root_to_route" target="_blank" rel="noopener" style="text-decoration:none;display:flex;align-items:center;gap:6px;"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg> Instagram</a>
+    <a class="partner-badge" href="https://www.facebook.com/profile.php?id=61573281767534" target="_blank" rel="noopener" style="text-decoration:none;display:flex;align-items:center;gap:6px;"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 8h-2a2 2 0 0 0-2 2v10M9 13h4"/><circle cx="12" cy="12" r="10"/></svg> Facebook</a>
+    <a class="partner-badge" href="https://www.tiktok.com/@root.to.route" target="_blank" rel="noopener" style="text-decoration:none;display:flex;align-items:center;gap:6px;"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12a4 4 0 1 0 4 4V4c.5 2.5 2.5 4.5 5 5"/></svg> TikTok</a>
+  </div>
+
+  <div class="about-card" style="margin-top:1.25rem;">
+    <div class="about-card-title"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.6.6 1 1.3 1 2.5h6c0-1.2.4-1.9 1-2.5A6 6 0 0 0 12 3Z"/></svg>Why awareness comes before technology</div>
+    <div class="about-card-body">
+      Over 70% of Laos' population works in agriculture, and they are already bearing real costs from climate change. Our first instinct was to push smart farming technology — but talking to local stakeholders and reviewing KOICA studies and ODA reports changed our view.
+      <br><br>
+      Many farmers are reasonably cautious about smart farming: they're skilled in traditional methods that work, and they worry about the cost and disruption when sensors or equipment break down with no easy repair access. Global smart-farm adoption is still relatively low even in wealthy countries — so transferring the technology to Laos now, before it is stable and widely proven, carries real risk for farmers who can least afford to lose a harvest.
+      <br><br>
+      We concluded this is a long-term problem, not a quick fix. Smart farming will likely make more sense for Laos in 10–20 years, once it is cheaper and more reliable. So we split our effort in two: a platform that helps <strong>today's farmers</strong> with practical information and community support (this site), and a game that builds <strong>today's students</strong> — tomorrow's decision-makers — into a generation that understands both climate change and the real tradeoffs of technology transfer.
+    </div>
+  </div>
+
+  <div class="about-card" style="margin-top:.75rem;">
+    <div class="about-card-title"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 15l-4 4 1-5"/><path d="M14.5 4.5c2.5 0 5 2.5 5 5 0 4-4.5 8.5-7 9.5L9 17l-2.5-2.5 1.5-3.5C9 9 13.5 4.5 14.5 4.5Z"/><circle cx="14.5" cy="9.5" r="1.2"/></svg>Where we want to take this next</div>
+    <div class="about-card-body">
+      This portfolio isn't meant to be the end point. Our plan is to propose continuation to Ulsan National University and KOICA, specifically:
+      <ul style="margin:.5rem 0 0 1.1rem;line-height:1.7;">
+        <li>Recruiting a university student supporters program to keep the project running after our team graduates</li>
+        <li>Translating this platform fully into Lao so it's actually usable by the farmers it's meant for</li>
+        <li>Continuing the multilingual social media campaign that currently targets students and young people in their teens–20s</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 성과 및 타임라인 동적 주입 영역 -->
+  <div id="achievementsSection" style="margin-top:1.25rem;"></div>
 
 </div>
+</div>
+
+<!-- OVERLAYS — body level, z-index:40 -->
+<div class="detail-overlay" id="detailOverlay">
+  <button class="detail-back" onclick="closeDetail()"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Back</button>
+  <div class="detail-icon" id="detailIcon"></div>
+  <div id="detailTag"></div>
+  <div class="detail-title" id="detailTitle"></div>
+  <div class="detail-body" id="detailBody"></div>
+</div>
+
+<div class="detail-overlay" id="supportDetailOverlay">
+  <button class="detail-back" onclick="closeSupportDetail()"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Back</button>
+  <div class="detail-icon" id="supportDetailIcon"></div>
+  <div id="supportDetailTag"></div>
+  <div class="detail-title" id="supportDetailTitle"></div>
+  <div class="detail-body" id="supportDetailBody"></div>
 </div>
 
 <!-- CHATBOT -->
 <button class="chat-bubble" onclick="toggleChat()" aria-label="Open AI assistant">
-  <i class="ti ti-message-circle" aria-hidden="true"></i>
+  <svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3.5-7.1L21 4l-1 4.2A8.9 8.9 0 0 1 21 12Z"/></svg>
 </button>
 <div class="chat-panel" id="chatPanel">
   <div class="chat-ph">
-    <div class="chat-ph-icon"><i class="ti ti-plant" aria-hidden="true"></i></div>
+    <div class="chat-ph-icon"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22v-9"/><path d="M12 13C7 13 4 10 4 5c5 0 8 3 8 8Z"/><path d="M12 13c5 0 8-3 8-8-5 0-8 3-8 8Z"/></svg></div>
     <div>
       <div class="chat-ph-name">Seed AI</div>
       <div class="chat-ph-status">Ask me anything</div>
     </div>
-    <button class="chat-ph-close" onclick="toggleChat()"><i class="ti ti-x" aria-hidden="true"></i></button>
+    <button class="chat-ph-close" onclick="toggleChat()"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
   </div>
   <div class="chat-msgs" id="chatMsgs">
     <div class="cmsg cmsg-bot">Hi! I'm Seed AI. Ask me about farming tips, climate change, or our project.</div>
@@ -286,10 +496,11 @@
     <button class="cquick" onclick="cq('Smart farming tips for Laos')">Smart farming</button>
     <button class="cquick" onclick="cq('Water saving techniques')">Water saving</button>
     <button class="cquick" onclick="cq('What is Climate Dilemma?')">The game</button>
+    <button class="cquick" onclick="cq('How can I get support or apply for a program?')">Support programs</button>
   </div>
   <div class="chat-in-row">
     <input type="text" id="chatInput" placeholder="Type a question..." onkeydown="if(event.key==='Enter')sendChat()">
-    <button onclick="sendChat()"><i class="ti ti-send" aria-hidden="true"></i></button>
+    <button onclick="sendChat()"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7Z"/></svg></button>
   </div>
 </div>
 
@@ -311,6 +522,16 @@ const INFO_CARDS = [
    body:`<p>International rice research institutions have developed crop varieties specifically bred to tolerate climate extremes while maintaining high yields.</p><h4>Key varieties for Laos</h4><ul><li>IRRI's Sub1 rice — survives complete submersion for 2 weeks (flood tolerance)</li><li>Drought-tolerant upland rice varieties from IRRI and CIMMYT</li><li>Heat-tolerant varieties for lowland areas experiencing warming temperatures</li><li>Short-duration varieties (90–100 days) that can avoid late-season droughts</li></ul><h4>Where to access</h4><ul><li>Lao National Agriculture and Forestry Research Institute (NAFRI) distributes improved varieties</li><li>FAO Laos runs seed distribution programs in disaster-affected areas</li><li>Farmer seed networks allow community sharing of adapted varieties</li></ul><h4>Beyond rice</h4><ul><li>Cassava is drought-tolerant and provides income during rice failure years</li><li>Legumes fix nitrogen and can be planted between rice seasons</li><li>Homestead vegetable gardens improve nutrition and reduce market dependence</li></ul>`},
   {id:8,cat:'tech',icon:'🛰️',tag:'Technology',tagClass:'tech',title:'Understanding CBDR in climate policy',desc:'Why advanced nations have greater climate responsibility.',
    body:`<p>The principle of Common but Differentiated Responsibilities (CBDR) is central to understanding international climate negotiations — and it is built into the Climate Dilemma game.</p><h4>What CBDR means</h4><p>All countries share responsibility for addressing climate change, but the level of responsibility differs based on:</p><ul><li>Historical emissions — developed countries emitted most of the CO₂ that caused current warming</li><li>Current capacity — richer nations have more resources to invest in clean technology</li><li>Vulnerability — developing countries often suffer the most from climate impacts despite contributing least</li></ul><h4>In the Paris Agreement</h4><ul><li>All countries submit Nationally Determined Contributions (NDCs)</li><li>Developed countries committed $100 billion/year in climate finance to developing nations</li><li>This commitment has repeatedly fallen short, fueling "climate justice" movements</li></ul><h4>In Climate Dilemma</h4><p>Advanced nations have a ×2 pollution penalty in the game — directly reflecting the CBDR principle. This creates the central tension: how do you win individually while ensuring the planet survives collectively?</p>`},
+  {id:9,cat:'support',icon:'🌾',tag:'Support programs',tagClass:'support',title:'IFAD Agriculture for Nutrition (AFN II)',desc:'$48.2M project for nutrition-sensitive, climate-resilient farming.',
+   body:`<p>Agriculture for Nutrition – Phase II (AFN II) is a joint project of IFAD and the Government of Lao PDR (2023–2029), building on a successful first phase.</p><h4>What it offers</h4><ul><li>Support to form or strengthen Agricultural Production Groups (APGs) at village level</li><li>Training in climate-resilient, nutrition-sensitive farming practices</li><li>Improved market access and links to buyers</li><li>Special focus on women, youth and people with disabilities</li></ul><h4>How to access</h4><ul><li>AFN II is implemented through the Ministry of Agriculture and Forestry (MAF) and its provincial/district offices (PAFO/DAFO)</li><li>Ask your village head or local agriculture officer whether your village is part of the project area</li><li>No direct individual "application" — entry is usually through your village's farmer group</li></ul><p style="margin-top:.5rem;font-size:11px;color:#666666;">Source: IFAD &amp; GAFSP, 2023. This page is for general information only — always confirm current details with your local agriculture office.</p>`},
+  {id:10,cat:'support',icon:'🤝',tag:'Support programs',tagClass:'support',title:'GAFSP grants for smallholders',desc:'Global Agriculture & Food Security Program funding channeled through IFAD/WFP/FAO.',
+   body:`<p>The Global Agriculture and Food Security Program (GAFSP) funds country-led projects for smallholder farmers, often delivered in Laos through IFAD, the World Food Programme (WFP) and FAO together.</p><h4>Example: Strategic Support for Food Security & Nutrition</h4><ul><li>Implemented across roughly 400 villages in Houaphan, Oudomxai, Phongsaly and Xieng Khouang provinces</li><li>Helps farmers develop personalised production plans, sometimes linking them with private buyers</li><li>Combines IFAD financing, WFP food-security support and FAO technical assistance</li></ul><h4>How to access</h4><ul><li>These grants are negotiated at government level — farmers don't apply individually</li><li>If you live in one of the listed provinces, ask your DAFO (District Agriculture and Forestry Office) if your village is enrolled</li><li>New GAFSP country-level calls for proposals open periodically — your government's MAF would apply on behalf of regions</li></ul>`},
+  {id:11,cat:'support',icon:'🐄',tag:'Support programs',tagClass:'support',title:'ADB Northern Smallholder Livestock Project',desc:'Helps smallholders commercialize livestock farming in northern Laos.',
+   body:`<p>The Asian Development Bank (ADB) co-finances the Northern Smallholder Livestock Commercialization Project, working alongside IFAD's national agriculture refinancing facility.</p><h4>What it offers</h4><ul><li>Support for smallholders to move from subsistence livestock keeping to small-scale commercial production</li><li>Access to a national agriculture refinancing facility (loans channelled through local financial institutions)</li><li>Infrastructure and market-linkage support in northern provinces</li></ul><h4>How to access</h4><ul><li>Contact your provincial PAFO or a participating microfinance/agriculture bank branch to ask about the refinancing facility</li><li>Eligibility and provinces covered can change — confirm locally before planning around it</li></ul>`},
+  {id:12,cat:'support',icon:'🌱',tag:'Support programs',tagClass:'support',title:'NAFRI improved seed distribution',desc:'National research institute distributing climate-resilient seed varieties.',
+   body:`<p>The Lao National Agriculture and Forestry Research Institute (NAFRI) develops and distributes improved crop varieties suited to local conditions, including flood- and drought-tolerant rice.</p><h4>What it offers</h4><ul><li>Access to varieties such as flood-tolerant Sub1 rice and drought-tolerant upland rice</li><li>Technical advice on which variety suits your soil, water access and season length</li><li>FAO Laos also runs seed distribution in disaster-affected areas after floods or droughts</li></ul><h4>How to access</h4><ul><li>Visit or contact your District Agriculture and Forestry Office (DAFO) — they coordinate with NAFRI for seed distribution</li><li>Farmer seed networks and cooperatives are another common way improved varieties spread between villages</li></ul>`},
+  {id:13,cat:'support',icon:'📋',tag:'Support programs',tagClass:'support',title:'How to find and apply for support — step by step',desc:'A practical starting checklist for Lao farmers.',
+   body:`<p>Most agricultural support in Laos isn't a form you fill out online — it flows through local government and community structures. Here's a practical starting point.</p><h4>Step by step</h4><ul><li><strong>1. Start at the village level.</strong> Speak with your village head (Nai Ban) — they're usually informed first about which projects are active in the area.</li><li><strong>2. Visit your DAFO.</strong> The District Agriculture and Forestry Office is the front line for almost all programmes mentioned on this page.</li><li><strong>3. Ask about Farmer/Agricultural Production Groups.</strong> Many projects (IFAD, GAFSP) deliver support through registered village groups rather than individuals — joining or forming one can open access.</li><li><strong>4. Check timing after disasters.</strong> Seed and input distribution from FAO/NAFRI often ramps up specifically after floods or droughts in your area.</li><li><strong>5. Keep records.</strong> Land documents, household registration and group membership are commonly requested for enrollment.</li></ul><p style="margin-top:.5rem;font-size:11px;color:#666666;">This page summarizes publicly available programme information for educational purposes and is not official application guidance. Programmes, provinces and eligibility change — always confirm with your local DAFO/PAFO office.</p>`},
 ];
 
 let activeFilter='all';
@@ -324,6 +545,7 @@ function renderCards(){
   const q=document.getElementById('searchInput').value.toLowerCase();
   const grid=document.getElementById('infoGrid');
   const filtered=INFO_CARDS.filter(c=>{
+    if(c.cat==='support')return false;
     const matchFilter=activeFilter==='all'||c.cat===activeFilter;
     const matchSearch=!q||c.title.toLowerCase().includes(q)||c.desc.toLowerCase().includes(q);
     return matchFilter&&matchSearch;
@@ -336,8 +558,8 @@ function renderCards(){
         <div class="card-title">${c.title}</div>
         <div class="card-desc">${c.desc}</div>
         <div class="card-meta">
-          <span class="card-read"><i class="ti ti-clock" aria-hidden="true"></i> 3 min read</span>
-          <button class="card-save" onclick="event.stopPropagation()" aria-label="Save"><i class="ti ti-bookmark" aria-hidden="true"></i></button>
+          <span class="card-read"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg> 3 min read</span>
+          <button class="card-save" onclick="event.stopPropagation()" aria-label="Save"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z"/></svg></button>
         </div>
       </div>
     </div>
@@ -375,6 +597,39 @@ function closeDetail(){
   document.getElementById('detailOverlay').classList.remove('open');
 }
 
+function renderSupportCards(){
+  const grid=document.getElementById('supportGrid');
+  const cards=INFO_CARDS.filter(c=>c.cat==='support');
+  grid.innerHTML=cards.map(c=>`
+    <div class="info-card" onclick="openSupportDetail(${c.id})">
+      <div class="card-thumb" style="background:#FFF2D6">${c.icon}</div>
+      <div class="card-body">
+        <span class="card-tag ${c.tagClass}">${c.tag}</span>
+        <div class="card-title">${c.title}</div>
+        <div class="card-desc">${c.desc}</div>
+        <div class="card-meta">
+          <span class="card-read"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg> 3 min read</span>
+          <button class="card-save" onclick="event.stopPropagation()" aria-label="Save"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z"/></svg></button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function openSupportDetail(id){
+  const c=INFO_CARDS.find(x=>x.id===id);
+  if(!c)return;
+  document.getElementById('supportDetailIcon').textContent=c.icon;
+  document.getElementById('supportDetailTag').innerHTML=`<span class="card-tag ${c.tagClass}" style="margin-bottom:.75rem;display:inline-block;">${c.tag}</span>`;
+  document.getElementById('supportDetailTitle').textContent=c.title;
+  document.getElementById('supportDetailBody').innerHTML=c.body;
+  document.getElementById('supportDetailOverlay').classList.add('open');
+}
+
+function closeSupportDetail(){
+  document.getElementById('supportDetailOverlay').classList.remove('open');
+}
+
 function initPosts(){
   posts=[
     {id:1,author:'Khamla V.',initials:'KV',cat:'water',catLabel:'Water management',title:'3 months without tap water — my family\'s experience',content:'Our village in Vientiane province had no running water for almost 3 months last year. We relied on a shared groundwater pump, but the water tasted strange and some children got sick. Has anyone else experienced this? How did you manage?',time:'2 days ago',likes:14,liked:false},
@@ -401,8 +656,8 @@ function renderPosts(){
       <div class="post-subject">${p.title}</div>
       <div class="post-preview">${p.content}</div>
       <div class="post-footer">
-        <div class="post-stat"><i class="ti ti-heart" aria-hidden="true"></i> ${p.likes}</div>
-        <div class="post-stat"><i class="ti ti-message-circle" aria-hidden="true"></i> ${(comments[p.id]||[]).length}</div>
+        <div class="post-stat"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.5-9.5-9C.8 8.4 2 5 5.5 5c2 0 3.3 1.2 4 2.2C10.2 6.2 11.5 5 13.5 5 17 5 18.2 8.4 16.5 12 14 16.5 12 21 12 21Z"/></svg> ${p.likes}</div>
+        <div class="post-stat"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3.5-7.1L21 4l-1 4.2A8.9 8.9 0 0 1 21 12Z"/></svg> ${(comments[p.id]||[]).length}</div>
       </div>
     </div>
   `).join('');
@@ -428,7 +683,7 @@ function openPost(id){
     </div>
     <div class="pd-body">${p.content}</div>
     <button class="like-btn ${p.liked?'liked':''}" onclick="toggleLike(${p.id})">
-      <i class="ti ti-heart" aria-hidden="true"></i> ${p.liked?'Liked':'Like'} · ${p.likes}
+      <svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.5-9.5-9C.8 8.4 2 5 5.5 5c2 0 3.3 1.2 4 2.2C10.2 6.2 11.5 5 13.5 5 17 5 18.2 8.4 16.5 12 14 16.5 12 21 12 21Z"/></svg> ${p.liked?'Liked':'Like'} · ${p.likes}
     </button>
     <div class="comment-section">
       <div class="comment-title">${cms.length} comment${cms.length!==1?'s':''}</div>
@@ -505,6 +760,7 @@ function showPage(id,btn){
     document.getElementById('postDetail').classList.remove('open');
     document.getElementById('postList').style.display='flex';
   }
+  if(id==='game') initGameDesc();
 }
 
 function toggleChat(){
@@ -518,6 +774,38 @@ function cq(q){
   sendChat();
 }
 
+const CHAT_KB=[
+  {kw:['smart farm','smartfarm','sensor','iot','drone','technology adoption','app'],
+   a:`Smart farming uses sensors, drones and apps to grow more with less input. In Laos, adoption is still cautious — many farmers prefer trusted traditional methods, partly because of repair costs if equipment breaks. That's exactly why Seed to Lead focuses on building awareness in students today rather than pushing tech on farmers immediately.<br><br>Practical free tools to know: PlantVillage Nuru (offline crop disease ID), WeFarm (farmer knowledge sharing by SMS). Tap "Smart farming" in Information for more.`},
+  {kw:['water','irrigation','drip','rain','drought','pond'],
+   a:`Drip irrigation can cut water use by 30–50% versus flooding fields, and rainwater harvesting (rooftop tanks, farm ponds, check dams) helps store the 80% of rain that falls in just 4 months of the year in Laos. See "Water management" in Information for setup details and costs.`},
+  {kw:['climate change','flood','monsoon','mekong','heat','temperature'],
+   a:`Laos is seeing longer dry seasons, more intense but shorter monsoons, and unpredictable Mekong water levels. This is hurting rice yields and increasing pest pressure. Flood-tolerant rice (IRRI's Sub1) and crop diversification are two practical responses — see "Climate change" in Information.`},
+  {kw:['game','dilemma','cbdr','negotiation','card'],
+   a:`Climate Dilemma is our negotiation simulation — 6 nations, 5 rounds, 125+ cards based on real frameworks like the Paris Agreement and CBDR (Common but Differentiated Responsibilities). It exists as both a Python digital game and a physical card game. 88% of players said they'd recommend it, and we measured a +71% increase in cooperation awareness after playing.`},
+  {kw:['support','subsidy','grant','apply','funding','program','programme','ifad','gafsp','fao','koica','adb','seed distribution'],
+   a:`Check the "Support programs" filter in the Information tab — it covers real programmes Lao farmers can access: IFAD's Agriculture for Nutrition project, GAFSP grants, ADB's smallholder livestock project, and NAFRI seed distribution. There's also a step-by-step "how to apply" card — in short: start with your village head, then your district DAFO office.`},
+  {kw:['survey','statistic','data','result','91%','71%'],
+   a:`From our 35 survey respondents on Laos agriculture: 91% agreed technology fails without community understanding first, and we measured a +71% increase in cooperation awareness after playing Climate Dilemma. The core finding: the barrier to smart farming isn't access to technology, it's trust and awareness.`},
+  {kw:['project','seed to lead','about','team','university','goal','mission'],
+   a:`Seed to Lead is a GGC 2026 Korea×Laos project from Ulsan National University. Our strategy: instead of pushing smart farming on today's farmers (who reasonably hesitate over breakdown costs and unfamiliar methods), we're building awareness in today's students — tomorrow's leaders — while giving today's farmers a practical info + community platform. Partners: FAO Laos, KOICA, IFAD. See the About tab for more.`},
+  {kw:['future','plan','next','expand','translate','lao language','supporter','sns'],
+   a:`Looking ahead, we want this to outlive our presentation — by recruiting university student supporters to translate the platform into Lao, keep the social media campaign running, and proposing continued support to Ulsan National University and KOICA.`},
+  {kw:['hello','hi','hey','안녕'],
+   a:`Hi! I'm Seed AI 🌱 Ask me about smart farming, water management, climate change, the Climate Dilemma game, or how to find farmer support programs in Laos.`},
+];
+
+function findChatAnswer(msg){
+  const m=msg.toLowerCase();
+  let best=null,bestScore=0;
+  for(const e of CHAT_KB){
+    const score=e.kw.filter(k=>m.includes(k)).length;
+    if(score>bestScore){bestScore=score;best=e;}
+  }
+  if(best)return best.a;
+  return `I don't have a specific answer for that yet, but I can help with: smart farming, water management, climate change, the Climate Dilemma game, or farmer support programs in Laos. Try one of the quick buttons below, or check the Information tab!`;
+}
+
 async function sendChat(){
   const inp=document.getElementById('chatInput');
   const msg=inp.value.trim();
@@ -526,37 +814,10 @@ async function sendChat(){
   addCMsg(msg,'user');
   document.getElementById('chatQuicks').style.display='none';
   const typing=addTypingDots();
-  try{
-    const res=await fetch('https://api.anthropic.com/v1/messages',{
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({
-        model:'claude-sonnet-4-6',
-        max_tokens:1000,
-        system:`You are Seed AI, the assistant for the Seed to Lead agricultural platform — a GGC 2026 Korea-Laos project by Ulsan National University.
-
-Your role: help farmers and students learn about sustainable agriculture, climate-smart farming, water management, and the Seed to Lead project.
-
-Key knowledge:
-- Smart farming: IoT sensors, drip irrigation (saves 30-50% water), free apps like PlantVillage Nuru
-- Water management: drip irrigation, rainwater harvesting, farm ponds
-- Climate change impacts on Laos: longer dry seasons, unpredictable monsoons, flood-tolerant rice varieties (Sub1 from IRRI)
-- Climate Dilemma game: 6 countries, 5 rounds, reflects CBDR principle from Paris Agreement, pollution track hits 20 = everyone loses
-- Seed strategy: planting awareness in students today so they become leaders who enable technology transfer in 10-20 years
-- Survey data: 91% agree tech fails without community understanding, 71% believe smart farming helps Laos, +71% cooperation awareness after game
-- Partners: FAO Laos, KOICA, IFAD
-
-Tone: warm, practical, concise. Keep answers under 120 words. If asked about farming, give specific actionable advice. Always be helpful.`,
-        messages:[{role:'user',content:msg}]
-      })
-    });
-    const data=await res.json();
+  setTimeout(()=>{
     typing.remove();
-    addCMsg(data.content?.[0]?.text||'Sorry, try again!','bot');
-  }catch(e){
-    typing.remove();
-    addCMsg('Connection error. Please try again.','bot');
-  }
+    addCMsg(findChatAnswer(msg),'bot');
+  },450+Math.random()*350);
 }
 
 function addCMsg(text,role){
@@ -579,6 +840,159 @@ function addTypingDots(){
   return d;
 }
 
+// ── Game page ──────────────────────────────────────
+const GAME_DESCS = {
+  en:`<p><strong>Last Summit</strong> is a climate negotiation simulation where you lead one of six fictional nations through 5 rounds of diplomacy, strategy, and hard choices.</p>
+      <p>Will you cooperate to save the planet — or pursue your own nation's interests at the cost of the Earth?</p>
+      <ul style="padding-left:1.25rem;margin:.75rem 0;">
+        <li style="margin-bottom:.25rem;">Choose from <strong>6 unique nations</strong> — advanced, developing, or neutral</li>
+        <li style="margin-bottom:.25rem;">Navigate <strong>5 rounds</strong> of climate negotiation with AI opponents</li>
+        <li style="margin-bottom:.25rem;"><strong>Pollution track</strong> is shared — if it hits 20, everyone loses</li>
+        <li style="margin-bottom:.25rem;">Reflects real frameworks: <strong>Paris Agreement, CBDR principle</strong></li>
+        <li>Advanced nations have a ×2 pollution penalty — just like in real life</li>
+      </ul>
+      <p>Developed as part of <strong>GGC 2026</strong> — Korea × Laos Collaborative Project by Ulsan National University.</p>`,
+  ko:`<p><strong>Last Summit</strong>은 6개의 가상 국가 중 하나를 선택해 5라운드 동안 기후 협상을 이끌어가는 전략 시뮬레이션 게임입니다.</p>
+      <p>지구를 살리기 위해 협력할 것인가, 아니면 자국의 이익을 우선할 것인가?</p>
+      <ul style="padding-left:1.25rem;margin:.75rem 0;">
+        <li style="margin-bottom:.25rem;"><strong>6개의 국가</strong> 중 선택 — 선진국, 개도국, 중립국</li>
+        <li style="margin-bottom:.25rem;">AI 상대와 함께 <strong>5라운드</strong>의 기후 협상 진행</li>
+        <li style="margin-bottom:.25rem;"><strong>오염 트랙</strong>은 공동 관리 — 20에 도달하면 전원 패배</li>
+        <li style="margin-bottom:.25rem;">실제 기후 협약 반영: <strong>파리협정, CBDR 원칙</strong></li>
+        <li>선진국은 오염 패널티 ×2 — 현실 그대로</li>
+      </ul>
+      <p>울산대학교 <strong>GGC 2026</strong> 한국 × 라오스 협력 프로젝트의 일환으로 제작되었습니다.</p>`,
+  lo:`<p><strong>Last Summit</strong> ແມ່ນເກມຈຳລອງການເຈລະຈາດ້ານສະພາບອາກາດ ທີ່ທ່ານຈະໄດ້ນຳພາໜຶ່ງໃນ 6 ປະເທດ ຜ່ານ 5 ຮອບ.</p>
+      <p>ທ່ານຈະຮ່ວມມືກັນເພື່ອຊ່ວຍໂລກ — ຫຼື ເລືອກຜົນປະໂຫຍດຂອງຊາດຕົນເອງ?</p>
+      <ul style="padding-left:1.25rem;margin:.75rem 0;">
+        <li style="margin-bottom:.25rem;">ເລືອກຈາກ <strong>6 ປະເທດ</strong> — ພັດທະນາແລ້ວ, ກຳລັງພັດທະນາ, ຫຼື ກາງ</li>
+        <li style="margin-bottom:.25rem;">ນຳທາງ <strong>5 ຮອບ</strong> ຂອງການເຈລະຈາ</li>
+        <li style="margin-bottom:.25rem;"><strong>ເສັ້ນທາງມົນລະພິດ</strong> ລວມກັນ — ຮອດ 20 ທຸກຄົນແພ້</li>
+        <li>ສະທ້ອນ <strong>ຂໍ້ຕົກລົງປາຣີ, CBDR</strong></li>
+      </ul>
+      <p>ພັດທະນາໂດຍ <strong>GGC 2026</strong> — ໂຄງການຮ່ວມມືເກົາຫລີ × ລາວ.</p>`
+};
+
+function initGameDesc(){
+  if(document.getElementById('gameDescBody').innerHTML===''){
+    document.getElementById('gameDescBody').innerHTML = GAME_DESCS.en;
+  }
+}
+
+function setGameLang(lang, btn){
+  document.querySelectorAll('.glang-tab').forEach(t=>{
+    t.style.background='#ffffff';
+    t.style.color='#666666';
+  });
+  btn.style.background='#3B6D11';
+  btn.style.color='#fff';
+  document.getElementById('gameDescBody').innerHTML = GAME_DESCS[lang];
+}
+
+// ── About page — achievements injected dynamically ──
+function injectAchievements(){
+  const target = document.getElementById('achievementsSection');
+  if(!target) return;
+  target.innerHTML = `
+    <!-- Timeline -->
+    <div style="font-size:13px;font-weight:500;color:#1a1a1a;margin-bottom:.875rem;padding-bottom:.5rem;border-bottom:.5px solid #eeeeea;">Project timeline & achievements</div>
+    <div style="position:relative;padding-left:1.75rem;margin-bottom:1.5rem;">
+      <div style="position:absolute;left:6px;top:8px;bottom:8px;width:1px;background:#e0e0dc;"></div>
+      ${[
+        {y:'Week 1–2',e:'Field research & problem framing',d:'Identified core barriers: 91% of 35 respondents agreed technology fails without community understanding first.'},
+        {y:'Week 3–4',e:'Social media campaign launch',d:'Facebook, Instagram and TikTok accounts launched with English + Lao content on climate-smart agriculture.'},
+        {y:'Week 5–6',e:'Climate Dilemma game designed',d:'Full rulebook (v3), 125+ cards, player boards, pollution track — both digital (Python) and physical versions.'},
+        {y:'Week 7',e:'Laos student interview video',d:'On-the-ground footage completed with local Lao students sharing real experiences of water scarcity and farming challenges.'},
+        {y:'Week 8',e:'Before/after impact survey',d:'Korean student cohort measured: cooperation awareness 2.86 → 4.88 (+71%). 88% would recommend the game.'},
+        {y:'Week 9',e:'Last Summit published on itch.io',d:'Digital version deployed at hyengg.itch.io/last-summit — free, browser-playable, multilingual.'},
+        {y:'Week 10',e:'Seed to Lead platform launched',d:'This platform — information cards, community board, support programs, AI assistant — deployed on GitHub Pages.'},
+      ].map((item,i)=>`
+        <div style="position:relative;padding:0 0 1.5rem 1.5rem;">
+          <div style="position:absolute;left:-1.75rem;top:5px;width:13px;height:13px;border-radius:50%;background:#3B6D11;border:2.5px solid #ffffff;box-shadow:0 0 0 1px #3B6D11;"></div>
+          <div style="font-size:11px;font-weight:600;color:#3B6D11;letter-spacing:.06em;margin-bottom:3px;">${item.y}</div>
+          <div style="font-size:14px;font-weight:500;color:#1a1a1a;margin-bottom:3px;">${item.e}</div>
+          <div style="font-size:12px;color:#666666;line-height:1.6;">${item.d}</div>
+        </div>
+      `).join('')}
+    </div>
+
+    <!-- Before/After survey deep dive -->
+    <div style="font-size:13px;font-weight:500;color:#1a1a1a;margin-bottom:.875rem;padding-bottom:.5rem;border-bottom:.5px solid #eeeeea;">Before vs after — Climate Dilemma survey</div>
+    <div style="margin-bottom:1.25rem;">
+      ${[
+        {label:'International cooperation awareness',before:2.86,after:4.88},
+        {label:'Understanding of developing country reality',before:3.14,after:4.50},
+        {label:'Awareness that advanced nations bear greater responsibility',before:2.71,after:4.75},
+        {label:'Climate change affects my daily life',before:3.71,after:4.88},
+      ].map(item=>{
+        const pct = Math.round(((item.after - item.before) / item.before) * 100);
+        const barBefore = Math.round((item.before/5)*100);
+        const barAfter = Math.round((item.after/5)*100);
+        return `
+          <div style="margin-bottom:1.1rem;">
+            <div style="font-size:12px;color:#666666;margin-bottom:5px;display:flex;justify-content:space-between;">
+              <span>${item.label}</span>
+              <span style="color:#3B6D11;font-weight:600;">+${pct}%</span>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;font-size:11px;color:#666666;margin-bottom:3px;">
+              <span style="width:36px;">Before</span>
+              <div style="flex:1;height:7px;background:#f5f5f2;border-radius:4px;overflow:hidden;">
+                <div style="width:${barBefore}%;height:100%;background:#B0C8A0;border-radius:4px;"></div>
+              </div>
+              <span style="width:28px;text-align:right;font-weight:500;color:#1a1a1a;">${item.before}</span>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;font-size:11px;color:#666666;">
+              <span style="width:36px;">After</span>
+              <div style="flex:1;height:7px;background:#f5f5f2;border-radius:4px;overflow:hidden;">
+                <div style="width:${barAfter}%;height:100%;background:#3B6D11;border-radius:4px;"></div>
+              </div>
+              <span style="width:28px;text-align:right;font-weight:500;color:#3B6D11;">${item.after}</span>
+            </div>
+          </div>`;
+      }).join('')}
+      <div style="font-size:11px;color:#666666;margin-top:.25rem;">Scale: 1–5 &nbsp;·&nbsp; n=7 Korean students &nbsp;·&nbsp; Pre/post same-session measurement</div>
+    </div>
+
+    <!-- Laos survey -->
+    <div style="font-size:13px;font-weight:500;color:#1a1a1a;margin-bottom:.875rem;padding-bottom:.5rem;border-bottom:.5px solid #eeeeea;">Laos agriculture survey — n=35</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:1.25rem;">
+      ${[
+        {num:'71%',label:'believe smart farming can help Laos'},
+        {num:'91%',label:'agree tech fails without community understanding'},
+        {num:'66%',label:'say introducing new tech to farmers is difficult'},
+      ].map(s=>`
+        <div style="background:#f5f5f2;border-radius:10px;padding:.875rem;text-align:center;">
+          <div style="font-size:24px;font-weight:600;color:#3B6D11;">${s.num}</div>
+          <div style="font-size:11px;color:#666666;margin-top:4px;line-height:1.4;">${s.label}</div>
+        </div>
+      `).join('')}
+    </div>
+
+    <!-- Seed strategy timeline -->
+    <div style="font-size:13px;font-weight:500;color:#1a1a1a;margin-bottom:.875rem;padding-bottom:.5rem;border-bottom:.5px solid #eeeeea;">Seed strategy — 20-year vision</div>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:1.25rem;">
+      ${[
+        {year:'2026',label:'Seeds planted',detail:'Students experience climate inequality firsthand. Awareness shifts measured.',dot:false},
+        {year:'2030',label:'Roots deepen',detail:'Game spreads through FAO, KOICA, IFAD youth programs.',dot:true},
+        {year:'2036',label:'Seedlings become leaders',detail:'Today\'s students enter roles as educators, officials, and NGO workers.',dot:true},
+        {year:'2046',label:'The harvest',detail:'A generation of decision-makers drives real climate cooperation.',dot:true},
+      ].map(t=>`
+        <div style="display:flex;gap:.875rem;align-items:flex-start;padding:.75rem;background:#f5f5f2;border-radius:8px;">
+          <div style="width:38px;text-align:center;font-size:11px;font-weight:600;color:#3B6D11;flex-shrink:0;padding-top:2px;">${t.year}</div>
+          <div>
+            <div style="font-size:13px;font-weight:500;color:#1a1a1a;margin-bottom:2px;">${t.label}</div>
+            <div style="font-size:12px;color:#666666;line-height:1.55;">${t.detail}</div>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
 renderCards();
+renderSupportCards();
 initPosts();
+injectAchievements();
 </script>
+</body>
+</html>
